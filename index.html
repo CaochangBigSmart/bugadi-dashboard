@@ -457,6 +457,40 @@ body {
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
 }
 
+/* 多选框样式 */
+.filter-group select[multiple] {
+  min-height: 38px;
+  max-height: 200px;
+  overflow-y: auto;
+  cursor: pointer;
+}
+
+.filter-group select[multiple] option {
+  padding: 6px 8px;
+  margin: 2px 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.filter-group select[multiple] option:checked {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.filter-group select[multiple] option:hover {
+  background: rgba(var(--accent-rgb), 0.2);
+}
+
+[data-theme="light"] .filter-group select[multiple] option:checked {
+  background: #498cff;
+  color: white;
+}
+
+[data-theme="light"] .filter-group select[multiple] option:hover {
+  background: rgba(73, 140, 255, 0.1);
+}
+
 /* Stats - 紧凑版 */
 .stats {
   display: grid;
@@ -1853,8 +1887,7 @@ tr:last-child td {
   <div class="filters">
     <div class="filter-group">
       <label>交付PM</label>
-      <select id="filter-pm">
-        <option value="">全部</option>
+      <select id="filter-pm" multiple size="1">
       </select>
     </div>
 
@@ -1866,8 +1899,7 @@ tr:last-child td {
 
     <div class="filter-group">
       <label>优先级</label>
-      <select id="filter-priority">
-        <option value="">全部</option>
+      <select id="filter-priority" multiple size="1">
         <option value="已排-高">已排-高</option>
         <option value="已排-中上">已排-中上</option>
         <option value="中上">中上</option>
@@ -1878,8 +1910,7 @@ tr:last-child td {
 
     <div class="filter-group">
       <label>扫码类型</label>
-      <select id="filter-scan-type">
-        <option value="">全部</option>
+      <select id="filter-scan-type" multiple size="1">
         <option value="5面扫">5面扫</option>
         <option value="顶扫">顶扫</option>
       </select>
@@ -1887,8 +1918,7 @@ tr:last-child td {
 
     <div class="filter-group">
       <label>算法</label>
-      <select id="filter-algorithm">
-        <option value="">全部</option>
+      <select id="filter-algorithm" multiple size="1">
       </select>
     </div>
 
@@ -5113,22 +5143,49 @@ function renderTable() {
 }
 
 function getFilteredData() {
-  const pm = document.getElementById('filter-pm').value;
+  // 获取多选值
+  const pmSelect = document.getElementById('filter-pm');
+  const pms = Array.from(pmSelect.selectedOptions).map(opt => opt.value);
+
   const location = document.getElementById('filter-location').value.trim();
-  const priority = document.getElementById('filter-priority').value;
-  const scanType = document.getElementById('filter-scan-type').value;
-  const algorithm = document.getElementById('filter-algorithm').value;
+
+  const prioritySelect = document.getElementById('filter-priority');
+  const priorities = Array.from(prioritySelect.selectedOptions).map(opt => opt.value);
+
+  const scanTypeSelect = document.getElementById('filter-scan-type');
+  const scanTypes = Array.from(scanTypeSelect.selectedOptions).map(opt => opt.value);
+
+  const algorithmSelect = document.getElementById('filter-algorithm');
+  const algorithms = Array.from(algorithmSelect.selectedOptions).map(opt => opt.value);
+
   const code = document.getElementById('filter-code').value.toLowerCase();
-  
+
   return modifiedData.filter(row => {
-    if (pm && row.owner !== pm) return false;
+    // PM：如果选了多个，匹配其中任意一个
+    if (pms.length > 0 && !pms.includes(row.owner)) return false;
+
+    // 地点：模糊匹配
     if (location && !row.location.toLowerCase().includes(location.toLowerCase())) return false;
-    if (priority === '__empty__') {
-      if ((row.priority || '').trim() !== '') return false;
-    } else if (priority && row.priority !== priority) return false;
-    if (scanType && row.scanType !== scanType) return false;
-    if (algorithm && row.algorithm !== algorithm) return false;
+
+    // 优先级：如果选了多个，匹配其中任意一个
+    if (priorities.length > 0) {
+      if (priorities.includes('__empty__')) {
+        // 如果选了"空"，则只显示空值
+        if ((row.priority || '').trim() !== '') return false;
+      } else if (!priorities.includes(row.priority)) {
+        return false;
+      }
+    }
+
+    // 扫码类型：如果选了多个，匹配其中任意一个
+    if (scanTypes.length > 0 && !scanTypes.includes(row.scanType)) return false;
+
+    // 算法：如果选了多个，匹配其中任意一个
+    if (algorithms.length > 0 && !algorithms.includes(row.algorithm)) return false;
+
+    // 项目编号：模糊匹配
     if (code && !row.code.toLowerCase().includes(code)) return false;
+
     return true;
   });
 }
@@ -5278,11 +5335,21 @@ document.getElementById('filter-algorithm').addEventListener('change', renderTab
 document.getElementById('filter-code').addEventListener('input', renderTable);
 
 document.getElementById('btn-reset').addEventListener('click', () => {
-  document.getElementById('filter-pm').value = '';
+  // 清空多选框
+  const pmSelect = document.getElementById('filter-pm');
+  Array.from(pmSelect.options).forEach(opt => opt.selected = false);
+
   document.getElementById('filter-location').value = '';
-  document.getElementById('filter-priority').value = '';
-  document.getElementById('filter-scan-type').value = '';
-  document.getElementById('filter-algorithm').value = '';
+
+  const prioritySelect = document.getElementById('filter-priority');
+  Array.from(prioritySelect.options).forEach(opt => opt.selected = false);
+
+  const scanTypeSelect = document.getElementById('filter-scan-type');
+  Array.from(scanTypeSelect.options).forEach(opt => opt.selected = false);
+
+  const algorithmSelect = document.getElementById('filter-algorithm');
+  Array.from(algorithmSelect.options).forEach(opt => opt.selected = false);
+
   document.getElementById('filter-code').value = '';
   renderTable();
 });
