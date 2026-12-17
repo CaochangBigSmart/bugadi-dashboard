@@ -470,11 +470,12 @@ body {
   margin: 2px 0;
   border-radius: 4px;
   cursor: pointer;
+  color: var(--text-primary);
 }
 
 .filter-group select[multiple] option:checked {
-  background: var(--accent);
-  color: white;
+  background: var(--accent) !important;
+  color: white !important;
   font-weight: 600;
 }
 
@@ -482,13 +483,38 @@ body {
   background: rgba(var(--accent-rgb), 0.2);
 }
 
+[data-theme="light"] .filter-group select[multiple] option {
+  color: #1e293b;
+}
+
 [data-theme="light"] .filter-group select[multiple] option:checked {
-  background: #498cff;
-  color: white;
+  background: #498cff !important;
+  color: white !important;
 }
 
 [data-theme="light"] .filter-group select[multiple] option:hover {
   background: rgba(73, 140, 255, 0.1);
+}
+
+/* Dark 模式多选框专门样式 */
+[data-theme="dark"] .filter-group select[multiple] {
+  color: #e2e8f0;
+  background: #1e293b;
+}
+
+[data-theme="dark"] .filter-group select[multiple] option {
+  color: #e2e8f0 !important;
+  background: #1e293b;
+}
+
+[data-theme="dark"] .filter-group select[multiple] option:checked {
+  background: #498cff !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .filter-group select[multiple] option:hover:not(:checked) {
+  background: rgba(73, 140, 255, 0.2) !important;
+  color: #e2e8f0 !important;
 }
 
 /* Stats - 紧凑版 */
@@ -1893,8 +1919,8 @@ tr:last-child td {
 
     <div class="filter-group">
       <label>地点</label>
-      <input type="text" id="filter-location" list="location-list" placeholder="全部或输入地点">
-      <datalist id="location-list"></datalist>
+      <select id="filter-location" multiple size="1">
+      </select>
     </div>
 
     <div class="filter-group">
@@ -4829,15 +4855,16 @@ function loadData() {
     });
     
     modifiedData = JSON.parse(JSON.stringify(originalData));
-    
-    const locations = [...new Set(originalData.map(r => r.location).filter(Boolean))];
-    const locationDatalist = document.getElementById('location-list');
+
+    const locations = [...new Set(originalData.map(r => r.location).filter(Boolean))].sort();
+    const locationSelect = document.getElementById('filter-location');
     locations.forEach(loc => {
       const option = document.createElement('option');
       option.value = loc;
-      locationDatalist.appendChild(option);
+      option.textContent = loc;
+      locationSelect.appendChild(option);
     });
-    
+
     const pms = [...new Set(originalData.map(r => r.owner).filter(Boolean))];
     const pmSelect = document.getElementById('filter-pm');
     pms.forEach(pm => {
@@ -5147,7 +5174,8 @@ function getFilteredData() {
   const pmSelect = document.getElementById('filter-pm');
   const pms = Array.from(pmSelect.selectedOptions).map(opt => opt.value);
 
-  const location = document.getElementById('filter-location').value.trim();
+  const locationSelect = document.getElementById('filter-location');
+  const locations = Array.from(locationSelect.selectedOptions).map(opt => opt.value);
 
   const prioritySelect = document.getElementById('filter-priority');
   const priorities = Array.from(prioritySelect.selectedOptions).map(opt => opt.value);
@@ -5164,8 +5192,8 @@ function getFilteredData() {
     // PM：如果选了多个，匹配其中任意一个
     if (pms.length > 0 && !pms.includes(row.owner)) return false;
 
-    // 地点：模糊匹配
-    if (location && !row.location.toLowerCase().includes(location.toLowerCase())) return false;
+    // 地点：如果选了多个，匹配其中任意一个
+    if (locations.length > 0 && !locations.includes(row.location)) return false;
 
     // 优先级：如果选了多个，匹配其中任意一个
     if (priorities.length > 0) {
@@ -5339,7 +5367,8 @@ document.getElementById('btn-reset').addEventListener('click', () => {
   const pmSelect = document.getElementById('filter-pm');
   Array.from(pmSelect.options).forEach(opt => opt.selected = false);
 
-  document.getElementById('filter-location').value = '';
+  const locationSelect = document.getElementById('filter-location');
+  Array.from(locationSelect.options).forEach(opt => opt.selected = false);
 
   const prioritySelect = document.getElementById('filter-priority');
   Array.from(prioritySelect.options).forEach(opt => opt.selected = false);
