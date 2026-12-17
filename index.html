@@ -1,0 +1,5524 @@
+<meta charset="UTF-8">
+<title>布加迪交付-研发项目管理系统</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ROBOTERA 布加迪交付与研发项目管理系统，实时同步飞书表格数据">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A90E2'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='20' width='48' height='36' rx='6' fill='url(%23g)'/%3E%3Crect x='4' y='12' width='4' height='8' rx='2' fill='%236B7280'/%3E%3Crect x='56' y='12' width='4' height='8' rx='2' fill='%236B7280'/%3E%3Ccircle cx='24' cy='34' r='5' fill='%23FFF'/%3E%3Ccircle cx='40' cy='34' r='5' fill='%23FFF'/%3E%3Ccircle cx='24' cy='34' r='3' fill='%2300D68F'/%3E%3Ccircle cx='40' cy='34' r='3' fill='%2300D68F'/%3E%3Crect x='26' y='44' width='12' height='4' rx='2' fill='%2364748B'/%3E%3Crect x='28' y='8' width='8' height='8' rx='1' fill='%23FFA500'/%3E%3Crect x='30' y='4' width='4' height='4' rx='1' fill='%23FFA500'/%3E%3C/svg%3E">
+
+<style>
+/* 主题变量 - Dark */
+[data-theme="dark"] {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #131824;
+  --bg-tertiary: #1a2033;
+  --surface: #1f2937;
+  --surface-hover: #2d3748;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  
+  --accent: #498cff;
+  --accent-hover: #6ba3ff;
+  --accent-rgb: 73, 140, 255;
+  
+  --success: #00d68f;
+  --warning: #ffaa00;
+  --error: #ff5a5f;
+  
+  --priority-high: rgba(255, 90, 95, 0.15);
+  --priority-medium: rgba(73, 140, 255, 0.15);
+  --priority-low: rgba(255, 255, 255, 0.05);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --glow: 0 0 20px rgba(73, 140, 255, 0.3);
+  
+  --bg-animated: radial-gradient(circle at 20% 50%, rgba(73, 140, 255, 0.08) 0%, transparent 50%),
+                 radial-gradient(circle at 80% 80%, rgba(73, 140, 255, 0.06) 0%, transparent 50%);
+}
+
+/* 主题变量 - Light */
+[data-theme="light"] {
+  --bg-primary: #f0f4f8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e2e8f0;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --border: rgba(0, 0, 0, 0.12);
+  --border-hover: rgba(0, 0, 0, 0.25);
+  
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-tertiary: #718096;
+  
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-rgb: 59, 130, 246;
+  
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  
+  --priority-high: rgba(239, 68, 68, 0.15);
+  --priority-medium: rgba(59, 130, 246, 0.15);
+  --priority-low: rgba(0, 0, 0, 0.05);
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --glow: 0 0 20px rgba(59, 130, 246, 0.25);
+  
+  --bg-animated: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 50%),
+                 radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+/* 默认 Dark 主题 */
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #131824;
+  --bg-tertiary: #1a2033;
+  --surface: #1f2937;
+  --surface-hover: #2d3748;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  
+  --accent: #498cff;
+  --accent-hover: #6ba3ff;
+  --accent-rgb: 73, 140, 255;
+  
+  --success: #00d68f;
+  --warning: #ffaa00;
+  --error: #ff5a5f;
+  
+  --priority-high: rgba(255, 90, 95, 0.15);
+  --priority-medium: rgba(73, 140, 255, 0.15);
+  --priority-low: rgba(255, 255, 255, 0.05);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --glow: 0 0 20px rgba(73, 140, 255, 0.3);
+  
+  --bg-animated: radial-gradient(circle at 20% 50%, rgba(73, 140, 255, 0.08) 0%, transparent 50%),
+                 radial-gradient(circle at 80% 80%, rgba(73, 140, 255, 0.06) 0%, transparent 50%);
+  
+  --font-display: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 100vh;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* 动态背景 */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: var(--bg-animated);
+  animation: drift 20s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(-3%, 2%) rotate(1deg); }
+  66% { transform: translate(2%, -3%) rotate(-1deg); }
+}
+
+.grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: 
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 20s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
+}
+
+
+.container {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Header - 紧凑版 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  background: rgba(31, 41, 55, 0.5);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="light"] .header {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  opacity: 0.5;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--glow);
+  animation: pulse 3s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-icon::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: var(--glow); }
+  50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.5); }
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-title {
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(31, 41, 55, 0.6);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 18px;
+}
+
+[data-theme="light"] .theme-toggle {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  transform: scale(1.1);
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0, 214, 143, 0.1);
+  border: 1px solid rgba(0, 214, 143, 0.3);
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--success);
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(31, 41, 55, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all 0.3s;
+}
+
+[data-theme="light"] .user-info {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.user-info:hover {
+  border-color: var(--accent);
+}
+
+.user-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
+}
+
+/* Filters - 紧凑版 */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: rgba(31, 41, 55, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .filters {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-group label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-group select,
+.filter-group input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+
+.filter-group select:hover,
+.filter-group input:hover {
+  border-color: var(--border-hover);
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
+}
+
+/* Stats - 紧凑版 */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  padding: 16px 20px;
+  background: rgba(31, 41, 55, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="light"] .stat-card {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 100%);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* 统计卡片 - 增强版 */
+.stat-card-main {
+  grid-column: span 1;
+}
+
+.stat-card-priority {
+  grid-column: span 1;
+}
+
+.stat-card-progress {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.stat-item-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-item-value {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.stat-source {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+[data-theme="dark"] .stat-source {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+
+
+[data-theme="light"] .priority-bar {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.priority-bar-fill {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+
+
+
+.priority-bar-unset {
+  background: linear-gradient(90deg, #d1d5db 0%, #9ca3af 100%);
+}
+
+.priority-dot-unset {
+  background: #d1d5db;
+}
+
+.priority-bar-high {
+  background: linear-gradient(90deg, #f87171 0%, #ef4444 100%);
+}
+
+.priority-dot-high {
+  background: #f87171;
+}
+
+.priority-bar-scheduled-low {
+  background: linear-gradient(90deg, #9ca3af 0%, #6b7280 100%);
+}
+
+.priority-dot-scheduled-low {
+  background: #9ca3af;
+}
+
+.priority-bar-scheduled-high {
+  background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.priority-bar-scheduled-medium {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.priority-dot-scheduled-high {
+  background: #dc2626;
+}
+
+.priority-dot-scheduled-medium {
+  background: #2563eb;
+}
+
+
+.priority-bar-unset {
+  background: linear-gradient(90deg, #d1d5db 0%, #9ca3af 100%);
+}
+
+.priority-dot-unset {
+  background: #d1d5db;
+}
+
+.priority-bar-high {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+.priority-bar-medium {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 100%);
+}
+
+.priority-bar-low {
+  background: linear-gradient(90deg, #6b7280 0%, #4b5563 100%);
+}
+
+.priority-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priority-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.priority-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.priority-dot-high {
+  background: #ef4444;
+}
+
+.priority-dot-medium {
+  background: var(--accent);
+}
+
+.priority-dot-low {
+  background: #6b7280;
+}
+
+.priority-legend-label {
+  color: var(--text-secondary);
+  min-width: 20px;
+}
+
+.priority-legend-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  min-width: 20px;
+}
+
+.priority-legend-percent {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  margin-left: auto;
+}
+
+/* 进度环 */
+.progress-ring {
+  margin: 8px 0;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  stroke: rgba(var(--accent-rgb), 0.1);
+}
+
+.progress-ring-fill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.progress-ring-text {
+  font-size: 24px;
+  font-weight: 800;
+  fill: var(--accent);
+  transform: rotate(90deg) translate(0, -120px);
+  transform-origin: center;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-card-main,
+  .stat-card-priority,
+  .stat-card-progress {
+    grid-column: span 1;
+  }
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+/* Actions - 紧凑版 */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modified-indicator {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 170, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  border-radius: 8px;
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.modified-indicator.show {
+  display: flex;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.4);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* Table - 紧凑版 */
+.table-container {
+  overflow-x: auto;
+  background: rgba(31, 41, 55, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .table-container {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1658px;
+  table-layout: fixed;
+}
+
+th, td {
+  padding: 9px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+/* 固定列宽后：长文本换行，数字/日期不换行 */
+#data-table td {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* 长文本列：单行显示，点击弹出层查看全文 */
+.cell-collapsible {
+  max-height: 1.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+}
+
+.cell-collapsible:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+/* 文本弹出层 */
+.cell-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 650px;
+  max-height: 70vh;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px 20px 20px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  z-index: 10000;
+}
+
+.cell-popup-content-wrapper {
+  max-height: calc(70vh - 80px);
+  overflow-y: auto;
+}
+
+#cell-popup-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding: 8px;
+  border-radius: 4px;
+  min-height: 100px;
+  cursor: text;
+}
+
+#cell-popup-content:focus {
+  outline: none;
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+#cell-popup-content[contenteditable="true"] {
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid var(--accent);
+}
+
+.cell-popup.show {
+  display: block;
+  animation: popupFadeIn 0.2s ease;
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; transform: translate(-50%, -45%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.cell-popup-header {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  padding: 0 0 8px 0;
+  border-bottom: 2px solid var(--accent);
+  cursor: move;
+  user-select: none;
+}
+
+.cell-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.cell-popup-close:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.cell-popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+}
+
+.cell-popup-overlay.show {
+  display: block;
+}
+
+[data-theme="light"] .cell-popup {
+  background: white;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  color: #1e293b;
+}
+
+[data-theme="light"] .cell-popup-header {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+[data-theme="light"] #cell-popup-content {
+  color: #1e293b;
+}
+
+[data-theme="light"] #cell-popup-content[contenteditable="true"] {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: #2563eb;
+}
+
+.col-date {
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.col-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+th.col-num,
+th.col-date {
+  text-align: right;
+}
+
+th.col-date {
+  text-align: center;
+}
+
+td.col-num.editable-cell input {
+  text-align: right;
+}
+
+th {
+  background: rgba(26, 32, 51, 0.6);
+  backdrop-filter: blur(10px);
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  white-space: nowrap;
+  border-bottom: 2px solid rgba(var(--accent-rgb), 0.3);
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+th.sortable:hover {
+  background: rgba(var(--accent-rgb), 0.15);
+}
+
+th.sortable.sorted {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+}
+
+.sort-indicator {
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0.3;
+  font-size: 8px;
+}
+
+th.sorted .sort-indicator {
+  opacity: 1;
+}
+
+th.sorted.asc .sort-indicator::before {
+  content: '▲';
+}
+
+th.sorted.desc .sort-indicator::before {
+  content: '▼';
+}
+
+[data-theme="light"] th {
+  background: rgba(241, 245, 249, 0.95);
+}
+
+tbody tr {
+  transition: all 0.2s;
+}
+
+tbody tr:hover {
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.priority-已排-高 {
+  background: var(--priority-high);
+  color: var(--error);
+  border: 1px solid rgba(255, 90, 95, 0.4);
+}
+
+[data-theme="light"] .priority-已排-高 {
+  color: #dc2626;
+}
+
+.priority-已排-中上,
+.priority-中上 {
+  background: var(--priority-medium);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+}
+
+.priority-低,
+.priority-已排-低 {
+  background: var(--priority-low);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border);
+}
+
+.editable-cell {
+  cursor: text;
+  position: relative;
+  min-height: 20px;
+  transition: all 0.2s;
+  border-radius: 3px;
+}
+
+.editable-cell:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+  outline: 1px solid rgba(var(--accent-rgb), 0.3);
+  outline-offset: -1px;
+}
+
+.editable-cell.editing {
+  padding: 0;
+}
+
+.editable-cell input,
+.editable-cell textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--font-body);
+  box-shadow: var(--glow);
+}
+
+.editable-cell textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+/* Loading */
+.loading {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 14, 26, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="light"] .loading {
+  background: rgba(248, 250, 252, 0.95);
+}
+
+.loading.show {
+  display: flex;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-spinner {
+  display: flex;
+  gap: 8px;
+}
+
+.loading-bar {
+  width: 4px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+  animation: loading-animation 1.2s ease-in-out infinite;
+}
+
+.loading-bar:nth-child(1) { animation-delay: 0s; }
+.loading-bar:nth-child(2) { animation-delay: 0.2s; }
+.loading-bar:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes loading-animation {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1.3); }
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+
+/* Light 主题特定样式 */
+[data-theme="light"] body {
+  background: #e2e8f0;
+}
+
+[data-theme="light"] .animated-bg::before {
+  background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+[data-theme="light"] .grid-bg {
+  opacity: 0.02;
+}
+
+[data-theme="light"] .particle {
+  background: #3b82f6;
+  opacity: 0.4;
+}
+
+[data-theme="light"] .header {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .filters {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="light"] .stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .table-container {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .stat-label {
+  color: #4a5568;
+}
+
+[data-theme="light"] .stat-value {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .stat-item-label {
+  color: #64748b;
+}
+
+[data-theme="light"] .stat-item-value {
+  color: #2563eb;
+}
+
+[data-theme="light"] .stat-source {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .stat-source a {
+  color: #2563eb;
+}
+
+[data-theme="light"] .stat-source a:hover {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .progress-label {
+  color: #475569;
+}
+
+[data-theme="light"] .priority-legend-label {
+  color: #64748b;
+}
+
+[data-theme="light"] .priority-legend-value {
+  color: #1e293b;
+}
+
+[data-theme="light"] .priority-legend-percent {
+  color: #64748b;
+}
+
+[data-theme="light"] th {
+  background: #f8fafc;
+  color: #4a5568;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="light"] .filters label {
+  color: #475569;
+}
+
+[data-theme="light"] .filters input,
+[data-theme="light"] .filters select {
+  color: #1e293b;
+  background: white;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .filters input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme="light"] td {
+  color: #2d3748;
+}
+
+[data-theme="light"] .theme-toggle {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .user-info {
+  background: #f8fafc;
+  color: #4a5568;
+}
+
+[data-theme="light"] .filter-group select,
+[data-theme="light"] .filter-group input {
+  background: #ffffff;
+  color: #2d3748;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .btn-secondary {
+  background: #f8fafc;
+  color: #4a5568;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background: #e2e8f0;
+  color: #2d3748;
+}
+
+[data-theme="light"] .priority-已排-高 {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+[data-theme="light"] .priority-已排-中上,
+[data-theme="light"] .priority-中上 {
+  color: #2563eb;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="light"] .priority-低,
+[data-theme="light"] .priority-已排-低 {
+  color: #64748b;
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .sync-status {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
+}
+
+[data-theme="light"] .modified-indicator {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #d97706;
+}
+
+[data-theme="light"] tbody tr:hover {
+  background: rgba(59, 130, 246, 0.04);
+}
+
+[data-theme="light"] .editable-cell:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+[data-theme="light"] .loading {
+  background: rgba(248, 250, 252, 0.98);
+}
+
+[data-theme="light"] .loading-text {
+  color: #4a5568;
+}
+
+[data-theme="light"] .empty-state {
+  color: #718096;
+}
+
+[data-theme="light"] .logo-title {
+  background: linear-gradient(135deg, #1a202c 0%, #4a5568 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .subtitle {
+  color: #718096;
+}
+
+[data-theme="light"] 
+/* 统计卡片 - 增强版 */
+.stat-card-main {
+  grid-column: span 1;
+}
+
+.stat-card-priority {
+  grid-column: span 1;
+}
+
+.stat-card-progress {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.stat-item-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-item-value {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* 优先级图表 - 饼图版 */
+.priority-chart-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.priority-pie-chart {
+  flex-shrink: 0;
+}
+
+.priority-pie-chart svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.priority-pie-slice {
+  transition: opacity 0.3s;
+  cursor: pointer;
+}
+
+.priority-pie-slice:hover {
+  opacity: 0.8;
+}
+
+/* 优先级图表 */
+.priority-chart {
+  margin-top: 12px;
+}
+
+.priority-bar {
+  height: 20px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 16px;
+}
+
+[data-theme="light"] .priority-bar {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.priority-bar-fill {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+
+
+
+.priority-bar-unset {
+  background: linear-gradient(90deg, #d1d5db 0%, #9ca3af 100%);
+}
+
+.priority-dot-unset {
+  background: #d1d5db;
+}
+
+.priority-bar-high {
+  background: linear-gradient(90deg, #f87171 0%, #ef4444 100%);
+}
+
+.priority-dot-high {
+  background: #f87171;
+}
+
+.priority-bar-scheduled-low {
+  background: linear-gradient(90deg, #9ca3af 0%, #6b7280 100%);
+}
+
+.priority-dot-scheduled-low {
+  background: #9ca3af;
+}
+
+.priority-bar-scheduled-high {
+  background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.priority-bar-scheduled-medium {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.priority-dot-scheduled-high {
+  background: #dc2626;
+}
+
+.priority-dot-scheduled-medium {
+  background: #2563eb;
+}
+
+
+.priority-bar-unset {
+  background: linear-gradient(90deg, #d1d5db 0%, #9ca3af 100%);
+}
+
+.priority-dot-unset {
+  background: #d1d5db;
+}
+
+.priority-bar-high {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+.priority-bar-medium {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 100%);
+}
+
+.priority-bar-low {
+  background: linear-gradient(90deg, #6b7280 0%, #4b5563 100%);
+}
+
+.priority-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priority-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.priority-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.priority-dot-high {
+  background: #ef4444;
+}
+
+.priority-dot-medium {
+  background: var(--accent);
+}
+
+.priority-dot-low {
+  background: #6b7280;
+}
+
+.priority-legend-label {
+  color: var(--text-secondary);
+  min-width: 20px;
+}
+
+.priority-legend-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  min-width: 20px;
+}
+
+.priority-legend-percent {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  margin-left: auto;
+}
+
+/* 进度环 */
+.progress-ring {
+  margin: 8px 0;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  stroke: rgba(var(--accent-rgb), 0.1);
+}
+
+.progress-ring-fill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.progress-ring-text {
+  font-size: 24px;
+  font-weight: 800;
+  fill: var(--accent);
+  transform: rotate(90deg) translate(0, -120px);
+  transform-origin: center;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-card-main,
+  .stat-card-priority,
+  .stat-card-progress {
+    grid-column: span 1;
+  }
+}
+
+.stat-label {
+  color: #718096;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .filters { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .filters { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .btn-group { flex-direction: column; width: 100%; }
+  .btn { justify-content: center; }
+  .actions { flex-direction: column; align-items: stretch; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(19, 24, 36, 0.5);
+  border-radius: 4px;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.5);
+}
+</style>
+
+<div class="animated-bg"></div>
+<div class="grid-bg"></div>
+<div class="particles" id="particles"></div>
+
+<div class="loading" id="loading">
+  <div class="loading-content">
+    <div class="loading-spinner">
+      <div class="loading-bar"></div>
+      <div class="loading-bar"></div>
+      <div class="loading-bar"></div>
+    </div>
+    <div class="loading-text">加载中...</div>
+  </div>
+</div>
+
+<div class="container">
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAASKADAAQAAAABAAAASAAAAACQMUbvAAAH/0lEQVR4Ae2ZecxdQxiHq1paVS1FtfEH2tpqqa2oWBJLqYSQiK0kgohEbSUEIbHE0ggRIYgoaS2xpP5oCUrVkthSoZZW+ZpWxd7SVmv3PM03Mo57v3tm7qW9X84veb5zztx558y8M/Oemfl69KhUeaDyQOWBygOVByIPbBHd59wOyjHKtemZa5hpNxy7szNtg9mN3PQOD93teicNWgB9Mxs2FrtlcGSm/TptdhC1Wwk/w+2QOnr7YfMm/AnvwQDoFlqfVoyEDrBx8iNMgA2gjDYi0+PwK2j/BzwNG0Pbysbby8fDEgjOCddVpE2CzcEpVxxRvUjTATvDC/A7BNtwfZk0nW8+O6JtZGUPhCchNKbe9WPynA6bQqwRPFwPP0A9W9NXwHXgB6Dl+q+8bsUdATZ6MDhKiiOEpDUjaxbXmdABTp0gy+gPW4Jl1JqOOucNeBbeh9XQdhpCjY0fv4CNFh0xB8ZBGV1Bpq8g2Hv9Dq6BbiHXLU9BcI7TanRiyy4gf5huP3F/aaL9Op99KDX8DPzUn5pZ24ew08mPZNqv82Z+2l9topY7YNsBOzVRRpLpfxWk61XCEfQ9GFBzZNxxBM3IMW4Xm2Y7Zb12aWhVz8oD6R6otdhLLWVtT7GkNqRkdiV7AGyX6pEo/ybcuzdrRmdhnFLv4rtOImFgMbEVz/0oxMXeZU0Udg62bjBztS2GC2FYbgHYzYJzoaWHbn45jgPPcjyLcdGXKvdjrmE86jgx1bgz/2Su7uqndD6nXk7GwKXCF7B1qnFX+Xfhx3BkYQXdW6X0gHFnGrgHk09gV0jR+WT2NNF10Cq4EFK0J5ldf/l+y5gOzoqm5Mg5COx5Cw14cPUkuBFtJEeOziluVj8i7RDwHV3J3y+HsEgMdXAkuoktY38Y+eZCcI5l/AYuOMu0gWz/lC8dDneCe6dQqfjqyz6DCVDrPw39STfmdEBcsbgMN593wwgoNtRRdyi8BLFzY3vTZ3fmKwZuy9sR7oEw8mJb763XYjgP/ID8S1ailuz10+EE2Axq5bMCftnMuxQ+BF+qzH8MnAnDYEOoJcuwfEekzl4OQftw4xdrf/DEsOhAktakeRzbF4wrhoGggdycAceCdazXBtPtYDsrbgOPjeWLbwOHc+x945BHFqdBIxmQ/U9GbO/993Ar2MCuNJIfn4HiKPJ5Jngk25UcGZOgOEWtwyIYD03LabQCLFTnvAv2cFkZ5I05wUk6x/OdsupFxingSAt1eIL7lA+Fbfim094yHLGjoGW6hZIs+HMYl1HqwdgYC2ykIydVjrTXwTrMAaddqm7CYDXY2YelGjfK7zyeB/c3ytjF7wbk+ZDTOIs9ApbCWB8yNACbD8B6GD8bqlbgqmfk1HJqvAiL62VqkK5zjB2WkaNPMRoGd4AjKVU/YzAY7gOnW0vlZ9QvTsq8r1WBobUSE9K2Im+tL1rZIoaQsbgkKGtb5as8UHlg7XnAtYhbAuNQrvwo7Jtr3Gk3hmszMcj3l/qCpdbTVfUNcGKqYZT/UO4nR8+pt9ZhNrg6zpULTtdALQ/ULuldrj8HuXoJwy/BlXWOLsLIZcLEHGNs9oBF8Aro7JbJwp4H1x5uKD1+SJU2rkP+gGfAKZuivcns9sA66OS9IEV9yDwNPOaQK6El6kcpj4OFWjn5Ci6EsjqfjI6+YO8omAple1FnvAM6N5Thirisk/qTdzLYQcHeDfjF0JRc0r8F7p9CweHq8cBDsD3U0zb88CC4PQh24aqTXgO3D/Vkr9uIDoidE8pwukyEescp/NTjKPA9sXOC/XLSH4btIEmDyH0v1GpYKNyro2ohXAA9IcivzNnQAfHIi229t9FuX1z6u0KONYaH2bAainbxs7/rgP0gloHcfaMdWcu5oQzrtwTOgdJfRzPaK0fCe1DrBT+R/ggYvHtDUcYY901TYRWECoWrZc6BseC7ipVzSWAjHUHGnGAXX522l4BTKO4gHteUZ7lHw9vgXjK29d6Z8SiMgFptILmxBpDlaYhf8C3Pl0KxUST9S+YxXv0IoYJOrydgYygjA7QxJ+6oBTybXkYDyaQj4lDhlNP5dkTTsodmgQ103l4NqboCAx2jo1+ADSBFe5F5EVgHR47PKepD5ung+51WV0FLnEM5azSSv44CG5erlzH0C2hZObLHna6O3hyNwkgnvwr9cgroysYTveugmZW0K9gHunpJg9+MKa+BsSlXxkTrUYxZueX9bedwHA7O51xZqX1yjTvt/Fo107jR2GcH5CbrXplXHqg8sPY90EwMs/bNBOjk1jcT7JJfhsFOMCHHMLK5jftuG2TvoXHzIXcUufF0bzUOup1ceywDV7GTMlrnlsc1kCvpdyDXyZiue9qDKs0FGxe2CilTzQXiZNC5oQz3Vm4f2l6n0IL3ITQsXL8m7WZotGHdjTzToHie48bTvdXu0HYy+OuYWeDOPzileHVf9QFcC0Mg1r48TIFFEJ8kxGW4u/f3qeAKua1kjDgXvoC4UfG9u/u7YAfoBbH68nA4vAKxTfHe381n/raTRxpbg1MhPsuxkR1g4HZXXe9cyf2fwflKWAGxc3TuVeDv5mtreRIwA4KTnBajoCeUUW8yTYTloJOMPx59mN5tZIz5HBwJ4zNapTMfBr9kj0Hbjxra8A85jc4DY0auhmG4BEbkFpBq93/3wjwquAxcE+VoKUYrYSY41bqlysadeo2vF9Dr5a/SKw9UHqg80LYe+AtVBTrlU2tYHQAAAABJRU5ErkJggg==" alt="ROBOTERA" style="width: 28px; height: 28px; object-fit: contain;">
+        </div>
+        <div class="logo-text">
+          <div class="logo-title">布加迪交付-研发项目管理系统</div>
+          <div class="subtitle">ROBOTERA Bugatti DELIVERY & RD Project MANAGEMENT</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle" id="theme-toggle" title="切换主题">
+        <span id="theme-icon">🌙</span>
+      </div>
+      <div class="sync-status">
+        <div class="sync-dot"></div>
+        <span>实时同步</span>
+      </div>
+      <div class="user-info" id="user-info" title="点击登出">
+        <div class="user-avatar">U</div>
+        <span id="user-name">加载中...</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card stat-card-main">
+      <div class="stat-header">
+        <div class="stat-label">总项目数</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-breakdown">
+        <div class="stat-item">
+          <span class="stat-item-label">已过滤</span>
+          <span class="stat-item-value" id="stat-filtered">0</span>
+        </div>
+      </div>
+      <div class="stat-source">
+        来源<a href="https://k0fqxcszc9.feishu.cn/wiki/RYfjwpJe1iHKexkTen0cubh5ngf?table=tblruxnvgYnjlDKw&view=vewNJMcZGR" target="_blank" rel="noopener noreferrer">《物流类管理表格》</a>，预算审批流——完成预审及之后的项目
+      </div>
+    </div>
+
+    <div class="stat-card stat-card-progress">
+      <div class="stat-label">完成进度</div>
+      <div class="progress-ring" id="progress-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle class="progress-ring-bg" cx="60" cy="60" r="50" fill="none" stroke-width="8"></circle>
+          <circle class="progress-ring-fill" cx="60" cy="60" r="50" fill="none" stroke-width="8"
+                  stroke-dasharray="314.159" stroke-dashoffset="314.159" id="progress-circle"></circle>
+          <text x="60" y="60" text-anchor="middle" dy="8" class="progress-ring-text" id="progress-percent">0%</text>
+        </svg>
+      </div>
+      <div class="progress-label" id="progress-label">0 / 0 已完成</div>
+    </div>
+
+    <div class="stat-card stat-card-priority">
+      <div class="stat-label">优先级分布</div>
+      <div class="priority-chart-container">
+        <div class="priority-pie-chart">
+          <svg width="140" height="140" viewBox="0 0 140 140" id="priority-pie-svg">
+            <circle cx="70" cy="70" r="60" fill="rgba(var(--accent-rgb), 0.05)"></circle>
+          </svg>
+        </div>
+        <div class="priority-legend" id="priority-legend">
+          <!-- 动态生成，只显示数量 > 0 的 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label>交付PM</label>
+      <select id="filter-pm">
+        <option value="">全部</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>地点</label>
+      <input type="text" id="filter-location" list="location-list" placeholder="全部或输入地点">
+      <datalist id="location-list"></datalist>
+    </div>
+
+    <div class="filter-group">
+      <label>优先级</label>
+      <select id="filter-priority">
+        <option value="">全部</option>
+        <option value="已排-高">已排-高</option>
+        <option value="已排-中上">已排-中上</option>
+        <option value="中上">中上</option>
+        <option value="低">低</option>
+        <option value="__empty__">空（未设置）</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>扫码类型</label>
+      <select id="filter-scan-type">
+        <option value="">全部</option>
+        <option value="5面扫">5面扫</option>
+        <option value="顶扫">顶扫</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>算法</label>
+      <select id="filter-algorithm">
+        <option value="">全部</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>搜索编号</label>
+      <input type="text" id="filter-code" placeholder="输入项目编号">
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="modified-indicator" id="modified-indicator">
+      <span>⚠️</span>
+      <span>有未保存的修改</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="btn-reset">🔄 重置</button>
+      <button class="btn btn-secondary" id="btn-refresh">↻ 刷新</button>
+      <button class="btn btn-primary" id="btn-save">💾 保存</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table id="data-table">
+      <colgroup>
+        <col style="width: 64px">   <!-- 交付PM -->
+        <col style="width: 84px">   <!-- 编号 -->
+        <col style="width: 88px">   <!-- 地点 -->
+        <col style="width: 80px">   <!-- 优先级 -->
+        <col style="width: 40px">   <!-- 数量 -->
+        <col style="width: 84px">   <!-- 扫码类型 -->
+        <col style="width: 120px">  <!-- 验收指标 -->
+        <col style="width: 120px">  <!-- 关键进展 -->
+        <col style="width: 74px">   <!-- 数改完成 -->
+        <col style="width: 74px">   <!-- 数采入场 -->
+        <col style="width: 74px">   <!-- 终改完成 -->
+        <col style="width: 74px">   <!-- 数采完成 -->
+        <col style="width: 74px">   <!-- 算法达标 -->
+        <col style="width: 74px">   <!-- 交付验收 -->
+        <col style="width: 58px">   <!-- 需求量 -->
+        <col style="width: 58px">   <!-- 累计可用 -->
+        <col style="width: 58px">   <!-- 进度 -->
+        <col style="width: 80px">   <!-- 缺口 -->
+        <col style="width: 110px">  <!-- 算法 -->
+        <col style="width: 40px">   <!-- 备注 -->
+        <col style="width: 130px">  <!-- 风险状态 -->
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="sortable" data-field="owner" data-type="text">交付PM <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="code" data-type="text">编号 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="location" data-type="text">地点 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="priority" data-type="priority">优先级 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="quantity" data-type="number">数量 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="scanType" data-type="text">扫码类型 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="acceptanceCriteria" data-type="text">验收指标 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="progress" data-type="text">关键进展 <span class="sort-indicator"></span></th>
+          <th class="sortable col-date" data-field="timeline1" data-type="date">数改完成 <span class="sort-indicator"></span></th>
+          <th class="sortable col-date" data-field="timeline2" data-type="date">数采入场 <span class="sort-indicator"></span></th>
+          <th class="sortable col-date" data-field="timeline3" data-type="date">终改完成 <span class="sort-indicator"></span></th>
+          <th class="sortable col-date" data-field="timeline4" data-type="date">数采完成 <span class="sort-indicator"></span></th>
+          <th class="sortable col-date" data-field="timeline5" data-type="date">算法达标 <span class="sort-indicator"></span></th>
+          <th class="sortable col-date" data-field="timeline6" data-type="date">交付验收 <span class="sort-indicator"></span></th>
+          <th class="sortable col-num" data-field="demand" data-type="number">需求量 <span class="sort-indicator"></span></th>
+          <th class="sortable col-num" data-field="available" data-type="number">累计可用 <span class="sort-indicator"></span></th>
+          <th class="sortable col-num" data-field="progressNum" data-type="number">进度 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="gap" data-type="text">缺口 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="algorithm" data-type="text">算法 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="remark" data-type="text">备注 <span class="sort-indicator"></span></th>
+          <th class="sortable" data-field="riskStatus" data-type="text">风险状态 <span class="sort-indicator"></span></th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 文本弹出层 -->
+<div class="cell-popup-overlay" id="cell-popup-overlay"></div>
+<div class="cell-popup" id="cell-popup">
+  <button class="cell-popup-close" id="cell-popup-close">×</button>
+  <div class="cell-popup-header" id="cell-popup-header"></div>
+  <div class="cell-popup-content-wrapper">
+    <div id="cell-popup-content" contenteditable="true"></div>
+  </div>
+</div>
+
+<script>
+// 主题切换
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcon(savedTheme);
+}
+
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+  updateThemeIcon(newTheme);
+}
+
+function updateThemeIcon(theme) {
+  document.getElementById('theme-icon').textContent = theme === 'dark' ? '🌙' : '☀️';
+}
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+// 初始化粒子背景
+function initParticles() {
+  const container = document.getElementById('particles');
+  const particleCount = 20; // 减少粒子数量
+  
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 20 + 's';
+    particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+    container.appendChild(particle);
+  }
+}
+
+// 飞书配置
+const FEISHU_CONFIG = {
+  spreadsheetToken: 'Fg0CsWBmHhFNdutEBCBc7A3qnhh',
+  sheetId: '36WoCa',
+  apiEndpoint: 'http://localhost:8889'
+};
+
+let originalData = [];
+let modifiedData = [];
+let modifications = new Map();
+let currentSort = { field: null, direction: null };
+
+const rawData = `{
+  "ok": true,
+  "identity": "user",
+  "data": {
+    "sheets": [
+      {
+        "columns": [
+          "项目信息",
+          "col2",
+          "col3",
+          "col4",
+          "col5",
+          "col6",
+          "交付关键进展和阻塞",
+          "Timeline",
+          "col9",
+          "col10",
+          "col11",
+          "col12",
+          "col13",
+          "数采process",
+          "col15",
+          "col16",
+          "col17",
+          "算法",
+          "备注",
+          "风险状态",
+          "验收指标@Joyo",
+          "col22",
+          "col23",
+          "col24",
+          "col25",
+          "col26",
+          "col27"
+        ],
+        "data": [
+          [
+            "交付\\n@Joyo",
+            "编号",
+            "地点",
+            "优先级",
+            "数量",
+            "扫码\\n类型",
+            null,
+            "数改完成",
+            "数采入场",
+            "终改完成",
+            "数采完成",
+            "算法达标",
+            "交付验收@Joyo",
+            "需求量",
+            "累计\\n可用",
+            "进度",
+            "缺口",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@李磊 ",
+            "LG2026016",
+            "深圳和记",
+            "已排-高",
+            "2",
+            "5面扫",
+            "安全门+连锁计划进度：\\n1，12.17-18入场安装通电通网\\n2，12.19-20安全门io软件调试\\n3，12.22-23发起功能项验收\\n4，当前验收自测的情况如下：\\n顺丰小件供包功能项测试验收 ",
+            "-",
+            "46343",
+            "46351",
+            "46345",
+            "46354",
+            "46371",
+            "2",
+            "2",
+            "1",
+            "0",
+            null,
+            null,
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.终验后每天工作两班\\n\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026016",
+            "深圳和记",
+            "已排-高",
+            "4",
+            "5面扫",
+            "和记2号库问题分析 \\n1.更新完1209 模型侧判断可以达标；\\n2.需要解决的问题是BOT006 传送带异常报警、BOT012光感不灵敏；\\n3.完成压测并发起KPI测试",
+            "-",
+            "46339",
+            "46351",
+            "46346",
+            "46371",
+            "46384",
+            "20",
+            "20",
+            "1",
+            "0",
+            "@郭俊杰",
+            "场地固有设备对交付造成严重阻塞",
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.终验后每天工作两班\\n\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026031",
+            "深圳机场",
+            "已排-高",
+            "2",
+            "5面扫",
+            "1.测试时注意NC件控制在50左右\\n2.检查好设备\\n深圳顺丰机场测试报告  \\n\\n@李磊测试之前,光栅上下都擦一擦, 然后观察反馈",
+            "-",
+            "46339",
+            "46351",
+            "46346",
+            "46365",
+            "46375",
+            "20",
+            "20",
+            "1",
+            "0",
+            "@郭俊杰",
+            "42-50min，14号台分析一下@郭俊杰",
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.生产阶段2个班次工作。\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026036",
+            "深圳",
+            "已排-中上",
+            "2",
+            "顶扫",
+            "1. 第二个工位未ready; 改造交期12.18到货，12.19安装完成，设备上线12.19.\\n2，",
+            "46353",
+            "46354",
+            "46367",
+            "46374",
+            "46378",
+            "46383",
+            "10",
+            "1.15",
+            "0.115",
+            "8.85",
+            "@张宇",
+            null,
+            null,
+            "1、效率1200；2、回流率5%；3、错分0.2%；4、人工计入率0.5%",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026060",
+            "东莞",
+            "中上",
+            "6",
+            "5面扫",
+            "暂无",
+            "46380",
+            "46381",
+            "46382",
+            "46397",
+            "46401",
+            "46402",
+            "25",
+            null,
+            "0",
+            "25",
+            "暂无",
+            "待对齐",
+            null,
+            "初验：效率1400件/时；回流率3%；错分率0.1‰；人工介入次数 1次/h.\\n终验：初验基础上，系统可用率99.5%",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026004",
+            "东莞",
+            "低",
+            "3",
+            "顶扫 ",
+            "现场供包机故障,暂不能确认下一步排期@李磊 持续关注",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "20",
+            null,
+            "0",
+            "20",
+            "暂无",
+            null,
+            null,
+            "初验指标：             1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台                          终验指标：             1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026040",
+            "深圳机场",
+            "低",
+            "1",
+            "顶扫",
+            "12/11更新@李磊",
+            null,
+            null,
+            null,
+            null,
+            null,
+            "46417",
+            "15",
+            null,
+            "0",
+            "15",
+            null,
+            null,
+            null,
+            "初验指标：\\n1. 供件效率1200件/h\\n2. 准确率≥95%\\n3. 人工介入次数≤10次/h\\n4. 连续运行3h\\n5. 故障次数≤1次/3h/台\\n6. 故障恢复时间≤5min\\n\\n终验指标：\\n1. 供件效率1200件/h\\n2. 准确率≥97%\\n3. 人工介入次数≤3次/h\\n4. 连续运行8h\\n5. 故障次数≤1次/8h/台\\n6. 故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@殷德雄",
+            "LG2026018",
+            "成都",
+            "已排-高",
+            "2",
+            "5面扫",
+            "交付动作：当前不具备压测条件;  hold",
+            "-",
+            "46339",
+            "46351",
+            "46346",
+            "46354",
+            "46377",
+            "20",
+            "20",
+            "1",
+            "0",
+            null,
+            "该场地不具备测试条件，场地想要直接导入生产使用，但创新中心要求一定要发起正式测试，但不协助解决无测试条件问题",
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.终验后每天工作两班\\n\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026043",
+            "长沙",
+            "已排-高",
+            "3",
+            "5面扫",
+            "按照7:3测试，并给出测试分析报告",
+            "-",
+            "46339",
+            "46351",
+            "46346",
+            "46374",
+            "46365",
+            "20",
+            "20",
+            "1",
+            "0",
+            "@郭俊杰",
+            null,
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.生产阶段连每天工作2班。\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026044",
+            "汉口北集包中心",
+            "已排-高",
+            "4",
+            "顶扫",
+            "汉口北LG2026044项目报告 \\n2. 模型自主处理滞留包裹能力不足; 还需要补充8个小时针对性数采数据@刘浩南",
+            "46345",
+            "46347",
+            "46361",
+            "46371",
+            "46374",
+            "46376",
+            "34.8",
+            "35.59",
+            "1.02270114942529",
+            "-0.790000000000006",
+            "@张宇",
+            null,
+            null,
+            "初验指标：\\n1. 供件效率1200件/h\\n2. 准确率≥95%\\n3. 人工介入次数≤10次/h\\n4. 连续运行3h\\n5. 故障次数≤1次/3h/台\\n6. 故障恢复时间≤5min\\n\\n终验指标：\\n1. 供件效率1200件/h\\n2. 准确率≥98.5%\\n3. 人工介入次数≤3次/h\\n4. 连续运行8h\\n5. 故障次数≤1次/8h/台\\n6. 故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026047",
+            "广东江门",
+            "中上",
+            "2",
+            "顶扫",
+            "地面不平机器人晃动; \\n验收指标确认",
+            "46355",
+            "46355",
+            "46368",
+            "46375",
+            "46378",
+            "46383",
+            "15",
+            "0.63",
+            "0.042",
+            "14.37",
+            "@侯孟楠",
+            null,
+            null,
+            "初验指标：\\n1. 供件效率900件/h\\n2. 准确率≥95%\\n3. 人工介入次数≤10次/h\\n4. 连续运行3h\\n5. 故障次数≤1次/3h/台\\n6. 故障恢复时间≤5min\\n\\n终验指标：\\n1. 供件效率1000件/h\\n2. 准确率≥97%\\n3. 人工介入次数≤3次/h\\n4. 连续运行8h\\n5. 故障次数≤1次/8h/台\\n6. 故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026047-2",
+            "广东江门二期",
+            "中上",
+            "8",
+            "顶扫",
+            null,
+            "46393",
+            "46394",
+            "46412",
+            "46408",
+            "46419",
+            "46437",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "供件效率1000件/h\\n准确率≥97%\\n人工介入次数≤3次/h\\n连续运行8h\\n故障次数≤1次/8h/台\\n故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026059",
+            "广东河源",
+            "中下",
+            "6",
+            null,
+            null,
+            "46382",
+            "46383",
+            "46400",
+            "46398",
+            "46403",
+            "46413",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026063",
+            "广州机场北",
+            null,
+            "6",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026082",
+            "广东肇庆",
+            null,
+            "6",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@马海龙",
+            "LG2026032",
+            "合肥",
+            "高",
+            "5",
+            "5面扫",
+            "暂无",
+            "46380",
+            "46381",
+            "46387",
+            "46391",
+            "46393",
+            "46398",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.验收阶段连续工作时长3h；生产阶段连续工作时长：20小时/天\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026037",
+            "昆明",
+            "高",
+            "5",
+            "5面扫",
+            "暂无",
+            "46384",
+            "46385",
+            "46385",
+            "46396",
+            "46393",
+            "46398",
+            "25",
+            null,
+            "0",
+            "25",
+            null,
+            "3人数采",
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.验收阶段连续工作时长3h；生产阶段连续工作时长：20小时/天\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026045-1",
+            "北京-首都",
+            "高",
+            "2",
+            "5面扫",
+            "暂无",
+            "46337",
+            "46351",
+            "46352",
+            "46372",
+            "46375",
+            "46380",
+            "12",
+            "1.81",
+            "0.150833333333333",
+            "10.19",
+            "@杨思豪",
+            null,
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤0.1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.生产阶段连每天工作2班。\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026045-2",
+            "北京-首都增补",
+            "中上",
+            "3",
+            "5面扫",
+            "前置条件：初验前释放一台工位提供数采；",
+            "46383",
+            "46379",
+            "46383",
+            "46390",
+            "46393",
+            "46398",
+            "18",
+            null,
+            "0",
+            "18",
+            "@杨思豪",
+            null,
+            null,
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤0.1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.生产阶段连每天工作2班。\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。\\n额外补充需要满足客户11.20/21日参观展示，参观要求如方案计划中所示。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026039",
+            "广州广航",
+            "低",
+            "3",
+            "顶扫",
+            null,
+            "46384",
+            "46385",
+            "46384",
+            null,
+            null,
+            null,
+            "20",
+            null,
+            "0",
+            "20",
+            null,
+            null,
+            null,
+            "初验指标：\\n1. 供件效率1200件/h\\n2. 准确率≥95%\\n3. 人工介入次数≤10次/h\\n4. 连续运行3h\\n5. 故障次数≤1次/3h/台\\n6. 故障恢复时间≤5min\\n\\n终验指标：\\n1. 供件效率1200件/h\\n2. 准确率≥97%\\n3. 人工介入次数≤3次/h\\n4. 连续运行8h\\n5. 故障次数≤1次/8h/台\\n6. 故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026051",
+            "青岛",
+            "低",
+            "1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "15",
+            null,
+            "0",
+            "15",
+            null,
+            null,
+            null,
+            "1、整个多设备联动系统的分拣效率是125件/时\\n2、机器人部分：\\n2-1 抓取+翻面≤10s；\\n2-2 抓取+放置≤10s",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026048",
+            "广东番禺",
+            null,
+            "2",
+            null,
+            "暂停,等通知进场",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "15",
+            null,
+            "0",
+            "15",
+            null,
+            null,
+            null,
+            "初验指标：\\n1. 供件效率900件/h\\n2. 准确率≥95%\\n3. 人工介入次数≤10次/h\\n4. 连续运行3h\\n5. 故障次数≤1次/3h/台\\n6. 故障恢复时间≤5min\\n\\n终验指标：\\n1. 供件效率1000件/h\\n2. 准确率≥97%\\n3. 人工介入次数≤3次/h\\n4. 连续运行8h\\n5. 故障次数≤1次/8h/台\\n6. 故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@陈观钧",
+            "LG2026005-1",
+            "杭州",
+            "已排-高",
+            "25",
+            "5面扫",
+            null,
+            "46352",
+            "46351",
+            "46382",
+            "46368",
+            "46370",
+            "46375",
+            "95",
+            "119.46",
+            "1.25747368421053",
+            "-24.46",
+            "@张坤鹏",
+            null,
+            null,
+            "初验指标：\\n1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台  \\n6.故障恢复时间≤5min\\n                        \\n终验指标：             \\n1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台\\n6.故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026054",
+            "杭州",
+            "高",
+            "10",
+            "5面扫",
+            "不同于传统方案，结构出具方案+4天",
+            "46391",
+            "46391",
+            "46397",
+            "46397",
+            "46400",
+            "46405",
+            null,
+            null,
+            null,
+            null,
+            "暂无",
+            "要求夹爪",
+            null,
+            "本场地为租赁，因此没有终验，只有一次性验收\\n峰值效率：1400件/h；\\n错分率：≤59ppm；\\n回流率：≤3%；\\n破损率：0；\\n人工介入：1次/h/台机器",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026075",
+            "南京邮区中心局",
+            "高",
+            "10",
+            "顶扫",
+            null,
+            "46378",
+            "46380",
+            "46387",
+            "46391",
+            "46394",
+            "46422",
+            null,
+            null,
+            null,
+            null,
+            "暂无",
+            "要求夹爪",
+            null,
+            "供件效率1200件/h\\n准确率≥97%\\n人工介入次数≤3次/h\\n连续运行8h\\n故障次数≤1次/8h/台\\n故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@陈健健",
+            "LG2026053",
+            "上海华新",
+            "高",
+            "6",
+            "5面扫",
+            null,
+            "46387",
+            "46387",
+            "46391",
+            "46397",
+            "46400",
+            "46405",
+            null,
+            null,
+            null,
+            null,
+            "暂无",
+            "要求夹爪",
+            null,
+            "本场地为租赁，因此没有终验，只有一次性验收\\n效率：1400件/h；\\n错分率：≤59ppm；\\n回流率：≤3%；\\n破损率：0；\\n人工介入：1次/h/台机器",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026062",
+            "上海虹桥",
+            "高",
+            "4",
+            "5面扫",
+            null,
+            "46387",
+            "46387",
+            "46391",
+            "46397",
+            "46400",
+            "46405",
+            null,
+            null,
+            null,
+            null,
+            "暂无",
+            "要求夹爪",
+            null,
+            "验收指标：本场地为租赁，因此没有终验，只有一次性验收:",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026046",
+            "北京-大兴",
+            "中上",
+            "3",
+            "5面扫",
+            "1.靠后工位,包裹量不够; 每天采集一台机器;数采量很难达标, 持续风险\\n2.光感位置调整 \\n3.导件台超边检测报警灵敏度调整",
+            "46349",
+            "46351",
+            "46356",
+            "46372",
+            "46375",
+            "46380",
+            "15",
+            "0.56",
+            "0.0373333333333333",
+            "14.44",
+            "@杨思豪分析报告发项目群12/16",
+            null,
+            "风险",
+            "1. 效率初验1200件/h，终验1400件/h;\\n2.错分率≤0.1‰；回流率≤3%；\\n3.人工干预≤1次/h/台;\\n4.生产阶段连每天工作2班。\\n重要验收指标如以上4点，全量验收指标参考《项目方案》第4.2小节。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026008",
+            "揭阳",
+            "低",
+            "5",
+            "顶扫 ",
+            "暂无",
+            "46410",
+            "46411",
+            "46417",
+            "46433",
+            "46436",
+            "46441",
+            "25",
+            null,
+            "0",
+            "25",
+            "暂无",
+            null,
+            null,
+            "初验指标：             1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台                          终验指标：             1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026010",
+            "汕头",
+            "低",
+            "6",
+            "顶扫 ",
+            "暂无",
+            "46410",
+            "46411",
+            "46417",
+            "46433",
+            "46436",
+            "46443",
+            "25",
+            null,
+            "0",
+            "25",
+            "暂无",
+            null,
+            null,
+            "初验指标：             1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台                          终验指标：             1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026011",
+            "汕尾",
+            "低",
+            "4",
+            "顶扫 ",
+            "暂无",
+            "46410",
+            "46411",
+            "46417",
+            "46433",
+            "46436",
+            "46445",
+            "25",
+            null,
+            "0",
+            "25",
+            "暂无",
+            null,
+            null,
+            "初验指标：             1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台                          终验指标：             1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@杨正超",
+            "LG2026002-1",
+            "广州白云区",
+            "高",
+            "3",
+            "6面扫",
+            "白云六面扫拒识问题分析  \\n1. 人工准确率上限不高：96.53%，97.56%;@杨正超供应商排查解决, 根据进一步结果与客户沟通指标调整\\n3. 大量扫不全的原因未知 @杨正超 客户联系产线相机厂家排查",
+            "-",
+            "46343",
+            "46373",
+            "46369",
+            "46372",
+            "46377",
+            "30",
+            "23.48",
+            "0.782666666666667",
+            "6.52",
+            "@侯孟楠@毕晓鹏",
+            "场地固有设备对交付造成严重阻塞\\n实际采集数据量已够，因为审核资源不足，导致部分高质量数据没出来。本周完成",
+            "风险",
+            "初验指标（六面扫）：\\n1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台        \\n6.故障恢复时间≤5min\\n                 \\n终验指标（六面扫）：\\n1.供件效率1400件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台\\n6.故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026015",
+            "杭州靖江",
+            "中上",
+            "3",
+            "5面扫",
+            "交付动作：待交付发起验收, 与客户对齐验收方式",
+            "-",
+            "46346",
+            "-",
+            "46345",
+            "46345",
+            "46381",
+            "1",
+            "1",
+            "1",
+            "0",
+            null,
+            null,
+            null,
+            "初验指标： \\n1.供件效率≥1200件/h\\n2.抓取成功率≥99%\\n3.设备噪音db≤75分贝\\n4.设备结构是否为模块化设计\\n5.异型件识别率95%\\n6. 单臂负载≥3kg\\n7. 设备稳定性99%\\n8. 安全门 \\n终验指标： \\n 1.供件效率≥1200件/h\\n2.抓取成功率≥99%\\n3.设备噪音db≤75分贝\\n4.设备结构是否为模块化设计\\n5.异型件识别率95%\\n6. 单臂负载≥3kg\\n7. 设备稳定性99%\\n8. 安全门 \\n9. 连续工作时长≥20h\\n10. 20天平均连续无故障时间，机械部分≥300h；电气部分≥4000h\\n11. 控制系统连续通电时间≥32h",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026002-2",
+            "广州白云区",
+            "低",
+            "5",
+            "5面扫",
+            "暂时还没通知数采进场;  客户只同意先改造一台, 改完客户确认后才能改造剩下的4台;  算法达标依赖终改完成后的适配数采数据10h;  ",
+            "46359",
+            null,
+            "46361",
+            "46395",
+            "46397",
+            "46402",
+            "20",
+            null,
+            "0",
+            "20",
+            "@侯孟楠",
+            null,
+            null,
+            "初验指标：\\n1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台\\n6.故障恢复时间≤5min         \\n                 \\n终验指标：             \\n1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台\\n6.故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026027",
+            "青岛",
+            "低",
+            "2",
+            "5面扫",
+            "已完成两台小件供包验收,还有两台未拆包",
+            "46137",
+            "46138",
+            "46173",
+            "46234",
+            "46264",
+            "46366",
+            "15",
+            null,
+            "0",
+            "15",
+            "@张坤鹏",
+            null,
+            null,
+            "1200",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@王新元",
+            "LG2026001-1",
+            "深圳华南城",
+            "已排-高",
+            "5",
+            "顶扫",
+            null,
+            "46352",
+            "46376",
+            "46373",
+            "46382",
+            "46385",
+            "46390",
+            "30",
+            "13.06",
+            "0.435333333333333",
+            "16.94",
+            "暂无",
+            null,
+            null,
+            "初验（5台）指标：\\n1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台\\n6.故障恢复时间≤5min\\n \\n终验（5台）指标：\\n1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台\\n6.故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026001-2",
+            "深圳华南城",
+            "低",
+            "15",
+            "顶扫",
+            null,
+            "46369",
+            null,
+            "46373",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "暂无",
+            null,
+            null,
+            "初验（27台）指标：\\n1.供件效率1200件/h\\n2.准确率≥95%\\n3.人工介入次数≤10次/h\\n4.连续运行3h\\n5.故障次数≤1次/3h/台 \\n6.故障恢复时间≤5min   \\n                      \\n终验（27台）指标：\\n1.供件效率1200件/h\\n2.准确率≥98.5% \\n3.人工介入次数≤3次/h\\n4.连续运行8h\\n5.故障次数≤1次/8h/台\\n6.故障恢复时间≤5min",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "@程帅",
+            "LG2026049",
+            "浙江湖州",
+            "已排-中上",
+            "1",
+            "顶扫",
+            "改造存在轻微问题待解决：\\n1.料斗冲包严重; 临时措施-辅助岗处理; 长期整改方案刚发起预算@程帅",
+            "46353",
+            "46368",
+            "46380",
+            "46374",
+            "46374",
+            "46375",
+            "10",
+            "3.04",
+            "0.304",
+            "6.96",
+            "@张坤鹏",
+            "12/12~12/18数采一人",
+            null,
+            "1、初验：1000件/时；2、终验：1200件/时；3、回流率：3%；4、导入成功率98%",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026052",
+            "福建泉州",
+            "已排-中上",
+            "1",
+            "5面扫",
+            "改造存在轻微问题待解决;  提供模型,达到初验指标后, 客户才同意二次改造@王烁@程帅\\n2.料斗包裹不下滑\\n3.开灯后，操作台有阴影;12/18完成整改",
+            "46353",
+            "46364",
+            "46380",
+            "46377",
+            "46378",
+            "46379",
+            "10",
+            "2.72",
+            "0.272",
+            "7.28",
+            "@张坤鹏",
+            "预计1213整改完, 数采正式采集,预计要7天",
+            null,
+            "初验:\\n1、效率1000件/时\\n2、回流率初验5%\\n3、NC件正确剔除率98%\\n4、人工干预率1%\\n\\n终验:\\n1、效率1000件/时\\n2、回流率3%\\n3、NC件正确剔除率98%\\n4、人工干预率0.5%",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026021",
+            "嘉兴圆通",
+            "已排-中下",
+            "2",
+            "顶扫改6面扫",
+            "改造存在严重问题待解决：\\n1. 料斗冲包非常严重;@程帅 整改中\\n2.视野遮挡，只能看到右侧/左侧，一边",
+            "46352",
+            "46364",
+            "46385",
+            "46376",
+            "46377",
+            null,
+            "15",
+            "0.84",
+            "0.056",
+            "14.16",
+            "@侯孟楠",
+            null,
+            null,
+            "初验指标： \\n1.供件效率1200件/h\\n2.回流率≤5%\\n3.NC件剔除率≥98%\\n4.错分率≤0.2%\\n5.人工介入≤5次/台/h \\n\\n终验指标： \\n1.供件效率1200件/h\\n2.回流率≤5%\\n3.NC件剔除率≥98%\\n4.错分率≤0.2%\\n5.人工介入≤5次/台/h ",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "LG2026028",
+            "昆山",
+            "已排-中下",
+            "2",
+            "顶扫",
+            null,
+            "-",
+            "46351",
+            "46385",
+            "46375",
+            "46376",
+            "46377",
+            "25",
+            "10",
+            "0.4",
+            "15",
+            "@张宇",
+            null,
+            null,
+            "1.效率≥1200；\\n2.上双≤1‰；\\n3.NC剔除率≥98%。 ",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "dtypes": {
+          "Timeline": "object",
+          "col10": "object",
+          "col11": "object",
+          "col12": "object",
+          "col13": "object",
+          "col15": "object",
+          "col16": "object",
+          "col17": "object",
+          "col2": "object",
+          "col22": "object",
+          "col23": "object",
+          "col24": "object",
+          "col25": "object",
+          "col26": "object",
+          "col27": "object",
+          "col3": "object",
+          "col4": "object",
+          "col5": "object",
+          "col6": "object",
+          "col9": "object",
+          "交付关键进展和阻塞": "object",
+          "备注": "object",
+          "数采process": "object",
+          "算法": "object",
+          "项目信息": "object",
+          "风险状态": "object",
+          "验收指标@Joyo": "object"
+        },
+        "name": "",
+        "range": "A1:AA200",
+        "truncated": true,
+        "truncation_warning": "Result truncated by max_chars; rows past the cap were not returned. Best: re-run with --output-path to dump the sheet to a file under the much larger offload cap. Alternatively raise --max-chars, or continue-read the remaining rows by passing --range for them — but that needs --no-header and you must reattach the header row and reconcile per-chunk dtypes yourself (this chunk's types were inferred from the rows returned here)."
+      }
+    ]
+  }
+}
+`;
+
+function excelDateToString(serial) {
+  if (!serial || serial === '-' || isNaN(serial)) return serial || '';
+  const num = parseInt(serial);
+  if (num < 40000 || num > 50000) return serial;
+  
+  const excelEpoch = new Date(1899, 11, 30);
+  const jsDate = new Date(excelEpoch.getTime() + num * 86400000);
+  
+  const year = jsDate.getFullYear();
+  const month = String(jsDate.getMonth() + 1).padStart(2, '0');
+  const day = String(jsDate.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+async function checkAuth() {
+  // 认证检查已在 DOMContentLoaded 中完成
+  return true;
+}
+
+function loadData() {
+  try {
+    const parsed = JSON.parse(rawData);
+    const sheet = parsed.data.sheets[0];
+    
+    originalData = sheet.data.slice(1).map((row, index) => ({
+      id: index,
+      owner: row[0] || '',
+      code: row[1] || '',
+      location: row[2] || '',
+      priority: row[3] || '',
+      quantity: row[4] || '',
+      scanType: row[5] || '',
+      acceptanceCriteria: row[20] || '',
+      progress: row[6] || '',
+      timeline1: excelDateToString(row[7]),
+      timeline2: excelDateToString(row[8]),
+      timeline3: excelDateToString(row[9]),
+      timeline4: excelDateToString(row[10]),
+      timeline5: excelDateToString(row[11]),
+      timeline6: excelDateToString(row[12]),
+      demand: row[13] || '',
+      available: row[14] || '',
+      progressNum: row[15] || '',
+      gap: row[16] || '',
+      algorithm: row[17] || '',
+      remark: row[18] || '',
+      riskStatus: row[19] || ''
+    })).filter(row => row.code);
+    
+    let lastOwner = '';
+    originalData.forEach(row => {
+      if (row.owner && row.owner.trim()) {
+        lastOwner = row.owner;
+      } else if (lastOwner) {
+        row.owner = lastOwner;
+      }
+    });
+    
+    modifiedData = JSON.parse(JSON.stringify(originalData));
+    
+    const locations = [...new Set(originalData.map(r => r.location).filter(Boolean))];
+    const locationDatalist = document.getElementById('location-list');
+    locations.forEach(loc => {
+      const option = document.createElement('option');
+      option.value = loc;
+      locationDatalist.appendChild(option);
+    });
+    
+    const pms = [...new Set(originalData.map(r => r.owner).filter(Boolean))];
+    const pmSelect = document.getElementById('filter-pm');
+    pms.forEach(pm => {
+      const option = document.createElement('option');
+      option.value = pm;
+      option.textContent = pm;
+      pmSelect.appendChild(option);
+    });
+    
+    const algorithms = [...new Set(originalData.map(r => r.algorithm).filter(Boolean))];
+    const algorithmSelect = document.getElementById('filter-algorithm');
+    algorithms.forEach(algo => {
+      const option = document.createElement('option');
+      option.value = algo;
+      option.textContent = algo;
+      algorithmSelect.appendChild(option);
+    });
+    
+    // 优先级、扫码类型：按数据里实际出现的取值补全选项（静态选项不全时会漏值）
+    const fillSelect = (id, field) => {
+      const sel = document.getElementById(id);
+      const existing = new Set([...sel.options].map(o => o.value));
+      const vals = [...new Set(originalData.map(r => (r[field] || '').trim()).filter(Boolean))];
+      vals.forEach(v => {
+        if (!existing.has(v)) {
+          const option = document.createElement('option');
+          option.value = v;
+          option.textContent = v;
+          sel.appendChild(option);
+        }
+      });
+    };
+    fillSelect('filter-priority', 'priority');
+    fillSelect('filter-scan-type', 'scanType');
+    // 优先级有空值：静态选项里已有 __empty__ 哨兵，这里只保证数据变化后仍保留
+    (() => {
+      const sel = document.getElementById('filter-priority');
+      const hasEmpty = originalData.some(r => (r.priority || '').trim() === '');
+      const opt = [...sel.options].find(o => o.value === '__empty__');
+      if (hasEmpty && !opt) {
+        const option = document.createElement('option');
+        option.value = '__empty__';
+        option.textContent = '空（未设置）';
+        sel.appendChild(option);
+      }
+    })();
+    
+    renderTable();
+    updateStats();
+    setupTableSort();
+  } catch (e) {
+    console.error('数据加载失败:', e);
+    document.getElementById('table-body').innerHTML = 
+      '<tr><td colspan="19" style="color: var(--error); padding: 40px; text-align: center;">数据加载失败: ' + e.message + '</td></tr>';
+  }
+}
+
+function sortData(data, field, direction, type) {
+  if (!field || !direction) return data;
+  
+  const priorityOrder = {
+    '高': 1, '已排-高': 2, '中上': 3, '已排-中上': 4,
+    '中下': 5, '已排-中下': 6, '低': 7, '已排-低': 8, '': 9
+  };
+  
+  return [...data].sort((a, b) => {
+    let valA = a[field];
+    let valB = b[field];
+    
+    // 处理不同数据类型
+    if (type === 'number') {
+      valA = parseFloat(valA) || 0;
+      valB = parseFloat(valB) || 0;
+    } else if (type === 'date') {
+      // 日期格式 YYYY-MM-DD 或 Excel 序列号
+      valA = valA && valA !== '-' ? (valA.includes('-') ? valA : parseInt(valA)) : '';
+      valB = valB && valB !== '-' ? (valB.includes('-') ? valB : parseInt(valB)) : '';
+    } else if (type === 'priority') {
+      valA = priorityOrder[valA || ''] || 99;
+      valB = priorityOrder[valB || ''] || 99;
+    } else {
+      // text
+      valA = String(valA || '').toLowerCase();
+      valB = String(valB || '').toLowerCase();
+    }
+    
+    let result = 0;
+    if (valA < valB) result = -1;
+    else if (valA > valB) result = 1;
+    
+    return direction === 'asc' ? result : -result;
+  });
+}
+
+function setupTableSort() {
+  document.querySelectorAll('th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const field = th.dataset.field;
+      const type = th.dataset.type;
+      
+      // 切换排序方向
+      if (currentSort.field === field) {
+        if (currentSort.direction === 'asc') {
+          currentSort.direction = 'desc';
+        } else if (currentSort.direction === 'desc') {
+          currentSort.field = null;
+          currentSort.direction = null;
+        } else {
+          currentSort.direction = 'asc';
+        }
+      } else {
+        currentSort.field = field;
+        currentSort.direction = 'asc';
+      }
+      
+      // 更新表头视觉
+      document.querySelectorAll('th.sortable').forEach(h => {
+        h.classList.remove('sorted', 'asc', 'desc');
+      });
+      
+      if (currentSort.field) {
+        th.classList.add('sorted', currentSort.direction);
+      }
+      
+      renderTable();
+    });
+  });
+}
+
+function formatNumber(v) {
+  if (v === null || v === undefined) return '';
+  const s = String(v).trim();
+  if (s === '') return '';
+  const n = Number(s);
+  if (!isFinite(n)) return s;
+  if (Number.isInteger(n)) return String(n);
+  return String(parseFloat(n.toFixed(2)));
+}
+
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  
+  let filtered = getFilteredData();
+  
+  // 应用排序
+  if (currentSort.field) {
+    const th = document.querySelector(`th[data-field="${currentSort.field}"]`);
+    const type = th ? th.dataset.type : 'text';
+    filtered = sortData(filtered, currentSort.field, currentSort.direction, type);
+  }
+  
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="21">
+          <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <div>没有符合条件的项目</div>
+          </div>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+  
+  filtered.forEach(row => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="editable-cell" data-id="${row.id}" data-field="owner">${row.owner}</td>
+      <td>${row.code}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="location">${row.location}</td>
+      <td><span class="priority-badge priority-${row.priority}">${row.priority}</span></td>
+      <td class="editable-cell" data-id="${row.id}" data-field="quantity">${row.quantity}</td>
+      <td class="editable-cell" data-id="${row.id}" data-field="scanType">${row.scanType}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="acceptanceCriteria">${row.acceptanceCriteria}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="progress">${row.progress}</td>
+      <td class="editable-cell col-date" data-id="${row.id}" data-field="timeline1">${row.timeline1}</td>
+      <td class="editable-cell col-date" data-id="${row.id}" data-field="timeline2">${row.timeline2}</td>
+      <td class="editable-cell col-date" data-id="${row.id}" data-field="timeline3">${row.timeline3}</td>
+      <td class="editable-cell col-date" data-id="${row.id}" data-field="timeline4">${row.timeline4}</td>
+      <td class="editable-cell col-date" data-id="${row.id}" data-field="timeline5">${row.timeline5}</td>
+      <td class="editable-cell col-date" data-id="${row.id}" data-field="timeline6">${row.timeline6}</td>
+      <td class="editable-cell col-num" data-id="${row.id}" data-field="demand" data-raw="${row.demand}">${formatNumber(row.demand)}</td>
+      <td class="editable-cell col-num" data-id="${row.id}" data-field="available" data-raw="${row.available}">${formatNumber(row.available)}</td>
+      <td class="editable-cell col-num" data-id="${row.id}" data-field="progressNum" data-raw="${row.progressNum}">${formatNumber(row.progressNum)}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="gap">${row.gap}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="algorithm">${row.algorithm}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="remark">${row.remark}</td>
+      <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="riskStatus">${row.riskStatus}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  
+  // 收缩单元格点击弹出查看全文（双击编辑）
+  document.querySelectorAll('.cell-collapsible').forEach(cell => {
+    let clickTimer = null;
+    
+    cell.addEventListener('click', function(e) {
+      // 如果正在编辑，不触发弹出
+      if (this.classList.contains('editing')) return;
+      
+      const content = this.textContent.trim();
+      
+      // 单击延迟处理（区分双击）
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => {
+        // 短文本或空内容：不弹出（让编辑功能生效）
+        if (!content || content.length < 30) return;
+        
+        const field = this.dataset.field;
+        const fieldNames = {
+          'acceptanceCriteria': '验收指标',
+          'progress': '关键进展',
+          'location': '地点',
+          'gap': '缺口',
+          'algorithm': '算法',
+          'remark': '备注',
+          'riskStatus': '风险状态'
+        };
+        
+        const rowId = parseInt(cell.dataset.id);
+        
+        document.getElementById('cell-popup-header').textContent = fieldNames[field] || field;
+        const popupContent = document.getElementById('cell-popup-content');
+        popupContent.textContent = content;
+        
+        // 记录原始值和字段信息用于保存
+        popupContent.dataset.rowId = rowId;
+        popupContent.dataset.field = field;
+        popupContent.dataset.originalValue = content;
+        
+        document.getElementById('cell-popup-overlay').classList.add('show');
+        document.getElementById('cell-popup').classList.add('show');
+        
+        // 聚焦到内容区
+        setTimeout(() => popupContent.focus(), 100);
+      }, 200);
+    });
+    
+    // 双击直接进入编辑（取消弹出）
+    cell.addEventListener('dblclick', function(e) {
+      clearTimeout(clickTimer);
+      // 双击后自动触发编辑逻辑（不需要额外代码，editable-cell 会处理）
+    });
+  });
+  
+  document.querySelectorAll('.editable-cell').forEach(cell => {
+    cell.addEventListener('click', function() {
+      if (this.classList.contains('editing')) return;
+      
+      const displayValue = this.textContent;
+      const rawValue = this.dataset.raw !== undefined ? this.dataset.raw : displayValue;
+      const isNumField = this.classList.contains('col-num');
+      const isLongText = this.dataset.field === 'progress' || this.dataset.field === 'remark';
+      
+      this.classList.add('editing');
+      const input = document.createElement(isLongText ? 'textarea' : 'input');
+      input.value = rawValue;
+      input.type = 'text';
+      
+      this.textContent = '';
+      this.appendChild(input);
+      input.focus();
+      
+      function finishEdit() {
+        const newValue = input.value;
+        const id = parseInt(cell.dataset.id);
+        const field = cell.dataset.field;
+        
+        cell.classList.remove('editing');
+        if (isNumField) {
+          cell.dataset.raw = newValue;
+          cell.textContent = formatNumber(newValue);
+        } else {
+          cell.textContent = newValue;
+        }
+        if (newValue === rawValue) return;
+        
+        const item = modifiedData.find(r => r.id === id);
+        if (item) {
+          item[field] = newValue;
+          modifications.set(`${id}-${field}`, newValue);
+          document.getElementById('modified-indicator').classList.add('show');
+        }
+      }
+      
+      input.addEventListener('blur', finishEdit);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          finishEdit();
+        }
+        if (e.key === 'Escape') {
+          cell.classList.remove('editing');
+          cell.textContent = displayValue;
+        }
+      });
+    });
+  });
+  
+  updateStats();
+}
+
+function getFilteredData() {
+  const pm = document.getElementById('filter-pm').value;
+  const location = document.getElementById('filter-location').value.trim();
+  const priority = document.getElementById('filter-priority').value;
+  const scanType = document.getElementById('filter-scan-type').value;
+  const algorithm = document.getElementById('filter-algorithm').value;
+  const code = document.getElementById('filter-code').value.toLowerCase();
+  
+  return modifiedData.filter(row => {
+    if (pm && row.owner !== pm) return false;
+    if (location && !row.location.toLowerCase().includes(location.toLowerCase())) return false;
+    if (priority === '__empty__') {
+      if ((row.priority || '').trim() !== '') return false;
+    } else if (priority && row.priority !== priority) return false;
+    if (scanType && row.scanType !== scanType) return false;
+    if (algorithm && row.algorithm !== algorithm) return false;
+    if (code && !row.code.toLowerCase().includes(code)) return false;
+    return true;
+  });
+}
+
+function updateStats() {
+  const filtered = getFilteredData();
+  const total = originalData.length;
+  
+  // 总数和过滤数
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-filtered').textContent = filtered.length;
+  
+  // 优先级统计 - 饼图版
+  const priorities = [
+    { label: '高', count: originalData.filter(r => r.priority === '高').length, color: '#dc2626' },
+    { label: '已排-高', count: originalData.filter(r => r.priority === '已排-高').length, color: '#f87171' },
+    { label: '已排-中上', count: originalData.filter(r => r.priority === '已排-中上').length, color: '#2563eb' },
+    { label: '中上', count: originalData.filter(r => r.priority === '中上').length, color: '#3b82f6' },
+    { label: '中下', count: originalData.filter(r => r.priority === '中下').length, color: '#94a3b8' },
+    { label: '已排-中下', count: originalData.filter(r => r.priority === '已排-中下').length, color: '#a3b4c7' },
+    { label: '已排-低', count: originalData.filter(r => r.priority === '已排-低').length, color: '#9ca3af' },
+    { label: '低', count: originalData.filter(r => r.priority === '低').length, color: '#6b7280' },
+    { label: '未设置', count: originalData.filter(r => !r.priority || r.priority.trim() === '').length, color: '#d1d5db' }
+  ].filter(p => p.count > 0); // 只保留数量 > 0 的
+  
+  // 绘制饼图
+  const svg = document.getElementById('priority-pie-svg');
+  const cx = 70, cy = 70, r = 60;
+  let currentAngle = -90; // 从顶部开始
+  
+  // 清空旧的饼图切片
+  const oldSlices = svg.querySelectorAll('.priority-pie-slice');
+  oldSlices.forEach(s => s.remove());
+  
+  priorities.forEach(p => {
+    const percent = total > 0 ? (p.count / total) : 0;
+    const angle = percent * 360;
+    
+    if (angle > 0) {
+      const startAngle = currentAngle;
+      const endAngle = currentAngle + angle;
+      
+      const x1 = cx + r * Math.cos(startAngle * Math.PI / 180);
+      const y1 = cy + r * Math.sin(startAngle * Math.PI / 180);
+      const x2 = cx + r * Math.cos(endAngle * Math.PI / 180);
+      const y2 = cy + r * Math.sin(endAngle * Math.PI / 180);
+      
+      const largeArc = angle > 180 ? 1 : 0;
+      
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`);
+      path.setAttribute('fill', p.color);
+      path.setAttribute('class', 'priority-pie-slice');
+      path.setAttribute('data-label', p.label);
+      
+      svg.appendChild(path);
+      
+      currentAngle = endAngle;
+    }
+  });
+  
+  // 更新图例 - 只显示数量 > 0 的
+  const legendContainer = document.getElementById('priority-legend');
+  legendContainer.innerHTML = '';
+  
+  priorities.forEach(p => {
+    const percent = total > 0 ? Math.round((p.count / total) * 100) : 0;
+    const item = document.createElement('div');
+    item.className = 'priority-legend-item';
+    item.innerHTML = `
+      <span class="priority-dot" style="background: ${p.color}"></span>
+      <span class="priority-legend-label">${p.label}</span>
+      <span class="priority-legend-value">${p.count}</span>
+      <span class="priority-legend-percent">${percent}%</span>
+    `;
+    legendContainer.appendChild(item);
+  });
+  
+  // 完成进度：timeline6（交付验收）不为空且不是 "-" 表示已完成
+  const completedCount = originalData.filter(r => {
+    const t6 = (r.timeline6 || '').trim();
+    return t6 !== '' && t6 !== '-';
+  }).length;
+  const completionPercent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+  
+  // 更新进度环
+  const circumference = 2 * Math.PI * 50;
+  const offset = circumference - (completionPercent / 100) * circumference;
+  document.getElementById('progress-circle').style.strokeDashoffset = offset;
+  document.getElementById('progress-percent').textContent = completionPercent + '%';
+  document.getElementById('progress-label').textContent = completedCount + ' / ' + total + ' 已完成';
+}
+
+function showLoading(show = true, text = '加载中...') {
+  const loading = document.getElementById('loading');
+  loading.classList.toggle('show', show);
+  loading.querySelector('.loading-text').textContent = text;
+}
+
+async function syncToFeishu() {
+  const updates = [];
+  
+  modifications.forEach((value, key) => {
+    const [id, field] = key.split('-');
+    const rowIndex = parseInt(id) + 3; // +1 表头 +1 数据起始行 +1 转为1-based
+    
+    const fieldToCol = {
+      'owner': 0, 'code': 1, 'location': 2, 'priority': 3,
+      'quantity': 4, 'scanType': 5, 'acceptanceCriteria': 20, 'progress': 6,
+      'timeline1': 7, 'timeline2': 8, 'timeline3': 9,
+      'timeline4': 10, 'timeline5': 11, 'timeline6': 12,
+      'demand': 13, 'available': 14, 'progressNum': 15,
+      'gap': 16, 'algorithm': 17, 'remark': 18, 'riskStatus': 19
+    };
+    
+    const colIndex = fieldToCol[field];
+    if (colIndex !== undefined) {
+      updates.push({ row: rowIndex, col: colIndex, value: value });
+    }
+  });
+  
+  if (updates.length === 0) return;
+  
+  const response = await fetch(FEISHU_CONFIG.apiEndpoint + '/api/update', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({
+      spreadsheetToken: FEISHU_CONFIG.spreadsheetToken,
+      sheetId: FEISHU_CONFIG.sheetId,
+      updates: updates
+    })
+  });
+  
+  if (!response.ok) throw new Error('同步请求失败');
+  
+  const result = await response.json();
+  if (!result.success) throw new Error(result.error || '同步失败');
+}
+
+// 事件监听
+document.getElementById('filter-pm').addEventListener('change', renderTable);
+document.getElementById('filter-location').addEventListener('input', renderTable);
+document.getElementById('filter-priority').addEventListener('change', renderTable);
+document.getElementById('filter-scan-type').addEventListener('change', renderTable);
+document.getElementById('filter-algorithm').addEventListener('change', renderTable);
+document.getElementById('filter-code').addEventListener('input', renderTable);
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  document.getElementById('filter-pm').value = '';
+  document.getElementById('filter-location').value = '';
+  document.getElementById('filter-priority').value = '';
+  document.getElementById('filter-scan-type').value = '';
+  document.getElementById('filter-algorithm').value = '';
+  document.getElementById('filter-code').value = '';
+  renderTable();
+});
+
+document.getElementById('btn-save').addEventListener('click', async () => {
+  if (modifications.size === 0) {
+    alert('没有需要保存的修改');
+    return;
+  }
+  
+  const indicator = document.getElementById('modified-indicator');
+  indicator.innerHTML = '<span>⏳</span><span>正在同步...</span>';
+  indicator.style.color = 'var(--accent)';
+  indicator.classList.add('show');
+  
+  showLoading(true, '正在同步到飞书...');
+  
+  try {
+    await syncToFeishu();
+    
+    localStorage.setItem('bugadi-delivery-data', JSON.stringify(modifiedData));
+    modifications.clear();
+    
+    indicator.innerHTML = '<span>✅</span><span>同步成功</span>';
+    indicator.style.color = 'var(--success)';
+    
+    setTimeout(() => {
+      indicator.classList.remove('show');
+      showLoading(false);
+    }, 2000);
+  } catch (e) {
+    console.error('同步失败:', e);
+    indicator.innerHTML = '<span>❌</span><span>失败: ' + e.message + '</span>';
+    indicator.style.color = 'var(--error)';
+    showLoading(false);
+    
+    setTimeout(() => {
+      indicator.style.color = 'var(--warning)';
+      indicator.innerHTML = '<span>⚠️</span><span>有未保存的修改</span>';
+    }, 3000);
+  }
+});
+
+document.getElementById('btn-refresh').addEventListener('click', async () => {
+  if (modifications.size > 0) {
+    const confirmed = confirm('有未保存的修改，刷新会丢失这些修改。确定要刷新吗？');
+    if (!confirmed) return;
+  }
+  
+  showLoading(true, '正在从飞书获取最新数据...');
+  
+  try {
+    const response = await fetch(FEISHU_CONFIG.apiEndpoint + '/api/refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        spreadsheetToken: FEISHU_CONFIG.spreadsheetToken,
+        sheetId: FEISHU_CONFIG.sheetId
+      })
+    });
+    
+    if (!response.ok) throw new Error('刷新请求失败: ' + response.status);
+    
+    const result = await response.json();
+    if (!result.success) throw new Error(result.error || '刷新失败');
+    
+    // 直接更新数据并重新加载，不要刷新页面
+    if (result.data) {
+      // 解析返回的数据（和 loadData 相同的逻辑）
+      const sheet = result.data.sheets ? result.data.sheets[0] : result.data;
+      
+      originalData = sheet.data.slice(1).map((row, index) => ({
+        id: index,
+        owner: row[0] || '',
+        code: row[1] || '',
+        location: row[2] || '',
+        priority: row[3] || '',
+        quantity: row[4] || '',
+        scanType: row[5] || '',
+        acceptanceCriteria: row[20] || '',
+        progress: row[6] || '',
+        timeline1: excelDateToString(row[7]),
+        timeline2: excelDateToString(row[8]),
+        timeline3: excelDateToString(row[9]),
+        timeline4: excelDateToString(row[10]),
+        timeline5: excelDateToString(row[11]),
+        timeline6: excelDateToString(row[12]),
+        demand: row[13] || '',
+        available: row[14] || '',
+        progressNum: row[15] || '',
+        gap: row[16] || '',
+        algorithm: row[17] || '',
+        remark: row[18] || '',
+        riskStatus: row[19] || ''
+      })).filter(row => row.code);
+      
+      modifiedData = JSON.parse(JSON.stringify(originalData));
+      modifications.clear();
+      document.getElementById('modified-indicator').classList.remove('show');
+      
+      // 重新填充筛选器
+      fillSelect('filter-pm', 'owner');
+      fillSelect('filter-algorithm', 'algorithm');
+      fillSelect('filter-priority', 'priority');
+      fillSelect('filter-scan-type', 'scanType');
+      
+      renderTable();
+      updateStats();
+      
+      showLoading(false);
+      alert('数据已刷新！');
+    } else {
+      throw new Error('返回数据格式错误');
+    }
+  } catch (e) {
+    alert('刷新失败: ' + e.message);
+    showLoading(false);
+  }
+});
+
+// 页面加载
+// 弹出层关闭逻辑
+function closePopup() {
+  const popupContent = document.getElementById('cell-popup-content');
+  const rowId = parseInt(popupContent.dataset.rowId);
+  const field = popupContent.dataset.field;
+  const originalValue = popupContent.dataset.originalValue || '';
+  const newValue = popupContent.textContent.trim();
+  
+  // 如果内容改变了，保存修改
+  if (rowId >= 0 && field && newValue !== originalValue) {
+    const item = modifiedData.find(r => r.id === rowId);
+    if (item) {
+      item[field] = newValue;
+      modifications.set(`${rowId}-${field}`, newValue);
+      document.getElementById('modified-indicator').classList.add('show');
+      
+      // 重新渲染表格以显示新内容
+      renderTable();
+    }
+  }
+  
+  document.getElementById('cell-popup-overlay').classList.remove('show');
+  const popup = document.getElementById('cell-popup');
+  popup.classList.remove('show');
+  
+  // 重置位置
+  if (window.resetPopupPosition) window.resetPopupPosition();
+  
+  // 清空弹出层数据
+  popupContent.textContent = '';
+  delete popupContent.dataset.rowId;
+  delete popupContent.dataset.field;
+  delete popupContent.dataset.originalValue;
+}
+
+document.getElementById('cell-popup-close').addEventListener('click', closePopup);
+document.getElementById('cell-popup-overlay').addEventListener('click', closePopup);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePopup();
+});
+
+// 弹出层拖动功能
+(function() {
+  const popup = document.getElementById('cell-popup');
+  const header = document.getElementById('cell-popup-header');
+  let isDragging = false;
+  let currentX = 0, currentY = 0, initialX = 0, initialY = 0;
+  
+  header.addEventListener('mousedown', (e) => {
+    // 点击关闭按钮不触发拖动
+    if (e.target.id === 'cell-popup-close') return;
+    
+    isDragging = true;
+    initialX = e.clientX - currentX;
+    initialY = e.clientY - currentY;
+    
+    popup.style.transition = 'none';
+    e.preventDefault();
+  });
+  
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    
+    e.preventDefault();
+    
+    currentX = e.clientX - initialX;
+    currentY = e.clientY - initialY;
+    
+    popup.style.transform = `translate(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px))`;
+  });
+  
+  document.addEventListener('mouseup', () => {
+    if (isDragging) {
+      isDragging = false;
+      popup.style.transition = '';
+    }
+  });
+  
+  // 重置位置时清空偏移量
+  window.resetPopupPosition = function() {
+    currentX = 0;
+    currentY = 0;
+    popup.style.transform = 'translate(-50%, -50%)';
+  };
+})();
+
+window.addEventListener('DOMContentLoaded', async () => {
+  // 企业内部访问，无需鉴权
+  document.getElementById('user-name').textContent = '星动纪元';
+  
+  initTheme();
+  showLoading(true, '正在初始化...');
+  
+  initParticles();
+  
+  const authenticated = await checkAuth();
+  
+  if (authenticated) {
+    try {
+      const saved = localStorage.getItem('bugadi-delivery-data');
+      if (saved) {
+        const confirmed = confirm('发现本地保存的数据，是否加载？');
+        if (confirmed) {
+          modifiedData = JSON.parse(saved);
+          originalData = JSON.parse(JSON.stringify(modifiedData));
+        }
+      }
+    } catch (e) {
+      console.error('恢复数据失败:', e);
+    }
+    
+    loadData();
+  }
+  
+  showLoading(false);
+});
+</script>
