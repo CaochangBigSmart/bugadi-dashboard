@@ -1,7 +1,7 @@
 <meta charset="UTF-8">
 <title>布加迪交付-研发项目管理系统</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ROBOTERA 布加迪交付与研发项目管理系统，实时同步飞书表格数据">
+<meta name="description" content="ROBOTERA 布加迪交付与研发项目管理系统，可视化展示飞书表格数据">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A90E2'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='20' width='48' height='36' rx='6' fill='url(%23g)'/%3E%3Crect x='4' y='12' width='4' height='8' rx='2' fill='%236B7280'/%3E%3Crect x='56' y='12' width='4' height='8' rx='2' fill='%236B7280'/%3E%3Ccircle cx='24' cy='34' r='5' fill='%23FFF'/%3E%3Ccircle cx='40' cy='34' r='5' fill='%23FFF'/%3E%3Ccircle cx='24' cy='34' r='3' fill='%2300D68F'/%3E%3Ccircle cx='40' cy='34' r='3' fill='%2300D68F'/%3E%3Crect x='26' y='44' width='12' height='4' rx='2' fill='%2364748B'/%3E%3Crect x='28' y='8' width='8' height='8' rx='1' fill='%23FFA500'/%3E%3Crect x='30' y='4' width='4' height='4' rx='1' fill='%23FFA500'/%3E%3C/svg%3E">
 
 <style>
@@ -619,13 +619,60 @@ body {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.6;
   color: var(--text-tertiary);
 }
 
 [data-theme="dark"] .stat-source {
   color: rgba(255, 255, 255, 0.5);
+}
+
+.stat-updates {
+  margin-top: 12px;
+  padding: 10px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid #3b82f6;
+}
+
+.update-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #3b82f6;
+  margin-bottom: 8px;
+}
+
+.update-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.update-item {
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding-left: 12px;
+  position: relative;
+}
+
+.update-item:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #3b82f6;
+}
+
+[data-theme="light"] .stat-updates {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+[data-theme="light"] .update-label {
+  color: #2563eb;
+}
+
+[data-theme="light"] .update-item {
+  color: #475569;
 }
 
 
@@ -2905,10 +2952,6 @@ tr:last-child td {
       <div class="theme-toggle" id="theme-toggle" title="切换主题">
         <span id="theme-icon">🌙</span>
       </div>
-      <div class="sync-status">
-        <div class="sync-dot"></div>
-        <span>实时同步</span>
-      </div>
       <div class="user-info" id="user-info" title="点击登出">
         <div class="user-avatar">U</div>
         <span id="user-name">加载中...</span>
@@ -2922,14 +2965,18 @@ tr:last-child td {
         <div class="stat-label">总项目数</div>
         <div class="stat-value" id="stat-total">0</div>
       </div>
-      <div class="stat-breakdown">
-        <div class="stat-item">
-          <span class="stat-item-label">已过滤</span>
-          <span class="stat-item-value" id="stat-filtered">0</span>
-        </div>
-      </div>
       <div class="stat-source">
-        来源<a href="https://k0fqxcszc9.feishu.cn/wiki/RYfjwpJe1iHKexkTen0cubh5ngf?table=tblruxnvgYnjlDKw&view=vewNJMcZGR" target="_blank" rel="noopener noreferrer">《物流类管理表格》</a>，预算审批流——完成预审及之后的项目
+        来源<a href="https://k0fqxcszc9.feishu.cn/wiki/RYfjwpJe1iHKexkTen0cubh5ngf?table=tblruxnvgYnjlDKw&view=vewNJMcZGR" target="_blank" rel="noopener noreferrer">《物流类管理表格》</a>，预算审批流——完成预审及之后的进行中项目
+      </div>
+      <div class="stat-updates">
+        <div class="update-label">🔥 新进优先级为 [高] 的项目：</div>
+        <div class="update-list">
+          <div class="update-item">LG2026032 合肥</div>
+          <div class="update-item">LG2026037 昆明</div>
+          <div class="update-item">LG2026053 上海华新</div>
+          <div class="update-item">LG2026054 杭州</div>
+          <div class="update-item">LG2026031-2 深圳深航</div>
+        </div>
       </div>
     </div>
 
@@ -3086,7 +3133,7 @@ tr:last-child td {
 <script>
 // 主题切换
 function initTheme() {
-  const savedTheme = localStorage.getItem('theme') || 'dark';
+  const savedTheme = localStorage.getItem('theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 }
@@ -3558,12 +3605,10 @@ function getFilteredData() {
 }
 
 function updateStats() {
-  const filtered = getFilteredData();
   const total = originalData.length;
-  
-  // 总数和过滤数
+
+  // 总数
   document.getElementById('stat-total').textContent = total;
-  document.getElementById('stat-filtered').textContent = filtered.length;
   
   // 优先级统计 - 饼图版
   const priorities = [
