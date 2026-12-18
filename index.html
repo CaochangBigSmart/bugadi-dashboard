@@ -1293,6 +1293,19 @@ tr:last-child td {
   min-height: 80px;
 }
 
+.code-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+.code-link:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
 .empty-state {
   padding: 60px 20px;
   text-align: center;
@@ -3131,6 +3144,14 @@ tr:last-child td {
 </div>
 
 <script>
+// 项目改造方案文档链接（来源：飞书「项目排期矩阵」表 A 列超链接）
+const PLAN_LINKS = {
+  'LG2026032': 'https://k0fqxcszc9.feishu.cn/docx/TizndZ9FKoHIvnx2nfEcUv6inSc',
+  'LG2026037': 'https://k0fqxcszc9.feishu.cn/docx/TvdQdlSW8o2cAIxvFAGcYcC2nlb',
+  'LG2026053': 'https://k0fqxcszc9.feishu.cn/docx/S4OWdMtRyoNGvaxPV9jcMn9WnZf',
+  'LG2026054': 'https://k0fqxcszc9.feishu.cn/docx/JLgvdlzKTo0ODsxCZ8YcDUWpnMh'
+};
+
 // 主题切换
 function initTheme() {
   const savedTheme = localStorage.getItem('theme') || 'light';
@@ -3421,7 +3442,7 @@ function renderTable() {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td class="editable-cell" data-id="${row.id}" data-field="owner">${row.owner}</td>
-      <td>${row.code}</td>
+      <td>${PLAN_LINKS[row.code] ? `<a class="code-link" href="${PLAN_LINKS[row.code]}" target="_blank" rel="noopener noreferrer" title="查看项目改造方案">${row.code}</a>` : row.code}</td>
       <td class="editable-cell cell-collapsible" data-id="${row.id}" data-field="location">${row.location}</td>
       <td><span class="priority-badge priority-${row.priority}">${row.priority}</span></td>
       <td class="editable-cell" data-id="${row.id}" data-field="quantity">${row.quantity}</td>
