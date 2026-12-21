@@ -316,6 +316,74 @@ body {
   align-items: center;
 }
 
+/* 数据更新时间 */
+.update-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(31, 41, 55, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all 0.3s;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+[data-theme="light"] .update-time {
+  background: #f8fafc;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .update-time-label {
+  color: #718096;
+}
+
+[data-theme="light"] .update-time-value {
+  color: #1a202c;
+}
+
+[data-theme="light"] .update-time-dot {
+  background: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.6);
+}
+
+[data-theme="light"] .update-time:hover {
+  border-color: #3b82f6;
+}
+
+.update-time:hover {
+  border-color: var(--accent);
+}
+
+.update-time-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.8);
+  flex: 0 0 auto;
+}
+
+.update-time-label {
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.update-time-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 768px) {
+  .update-time { font-size: 11px; padding: 5px 10px; }
+}
+
 /* 主题切换按钮 */
 .theme-toggle {
   width: 36px;
@@ -1898,6 +1966,7 @@ tr:last-child td {
 {
   "ok": true,
   "identity": "user",
+  "updatedAt": "2026-12-21 18:11:35",
   "data": {
     "sheets": [
       {
@@ -2973,6 +3042,11 @@ tr:last-child td {
       </div>
     </div>
     <div class="header-right">
+      <div class="update-time" id="update-time" title="数据更新时间">
+        <span class="update-time-dot"></span>
+        <span class="update-time-label">数据更新</span>
+        <span class="update-time-value" id="update-time-value">--</span>
+      </div>
       <div class="theme-toggle" id="theme-toggle" title="切换主题">
         <span id="theme-icon">🌙</span>
       </div>
@@ -3232,6 +3306,67 @@ async function checkAuth() {
   return true;
 }
 
+// ==================== 数据更新时间 ====================
+function parseUpdateDate(value) {
+  if (value === undefined || value === null || value === '') return null;
+  let date = null;
+  if (typeof value === 'number') {
+    date = new Date(value);
+  } else {
+    const text = String(value).trim();
+    // 兼容 "2026-12-21 18:11:35" 这类非标准格式
+    date = new Date(text.replace(' ', 'T'));
+    if (isNaN(date.getTime())) date = new Date(text);
+  }
+  return date && !isNaN(date.getTime()) ? date : null;
+}
+
+function relativeTimeText(date) {
+  const diffMin = Math.floor((Date.now() - date.getTime()) / 60000);
+  if (diffMin < 1) return '刚刚';
+  if (diffMin < 60) return `${diffMin} 分钟前`;
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour < 24) return `${diffHour} 小时前`;
+  const diffDay = Math.floor(diffHour / 24);
+  if (diffDay < 30) return `${diffDay} 天前`;
+  return `${Math.floor(diffDay / 30)} 个月前`;
+}
+
+function renderUpdateTime(value) {
+  const valueEl = document.getElementById('update-time-value');
+  if (!valueEl) return;
+
+  // 优先级：数据内嵌时间戳 → 页面最后修改时间（服务器 Last-Modified）→ 当前时间
+  const date = parseUpdateDate(value)
+    || parseUpdateDate(document.lastModified)
+    || new Date();
+
+  const pad = n => String(n).padStart(2, '0');
+  const dateStr = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const timeStr = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  const fullStr = `${dateStr} ${timeStr}:${pad(date.getSeconds())}`;
+
+  valueEl.textContent = `${dateStr} ${timeStr}`;
+
+  const wrap = document.getElementById('update-time');
+  if (wrap) {
+    wrap.title = `数据更新时间：${fullStr}（${relativeTimeText(date)}）`;
+  }
+
+  // 记录时间戳，每分钟刷新一次「多久前」提示
+  window.__updateTimeMs = date.getTime();
+  if (!window.__updateTimeTimer) {
+    window.__updateTimeTimer = setInterval(() => {
+      const el = document.getElementById('update-time');
+      if (!el || !window.__updateTimeMs) return;
+      const d = new Date(window.__updateTimeMs);
+      const pad = n => String(n).padStart(2, '0');
+      el.title = `数据更新时间：${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} `
+        + `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}（${relativeTimeText(d)}）`;
+    }, 60000);
+  }
+}
+
 function loadData() {
   try {
     // 从 JSON script 标签读取数据
@@ -3242,6 +3377,9 @@ function loadData() {
 
     const rawData = rawDataElement.textContent;
     const parsed = JSON.parse(rawData);
+
+    // 右上角显示数据更新日期时间
+    renderUpdateTime(parsed && parsed.updatedAt);
 
     // sheets 格式：data.sheets[0].data（二维数组，第一行是表头）
     const sheet = parsed.data.sheets[0];
@@ -4030,7 +4168,13 @@ window.addEventListener('DOMContentLoaded', async () => {
     
     loadData();
   }
-  
+
+  // 兜底：数据未成功加载时，仍显示页面更新时间
+  const updateTimeValue = document.getElementById('update-time-value');
+  if (updateTimeValue && updateTimeValue.textContent === '--') {
+    renderUpdateTime();
+  }
+
   showLoading(false);
 });
 </script>
