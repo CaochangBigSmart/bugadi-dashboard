@@ -39,8 +39,10 @@
                  radial-gradient(circle at 80% 80%, rgba(73, 140, 255, 0.06) 0%, transparent 50%);
 }
 
-/* 主题变量 - Light */
-[data-theme="light"] {
+/* 主题变量 - Light
+   用 :root[data-theme="light"] 提高特异性：:root 与 [data-theme] 同为 0,1,0，
+   后定义的 :root 会赢，导致浅色主题变量被深色覆盖。 */
+:root[data-theme="light"] {
   --bg-primary: #f0f4f8;
   --bg-secondary: #ffffff;
   --bg-tertiary: #e2e8f0;
@@ -424,7 +426,7 @@ body {
 
 .custom-blocks {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -438,7 +440,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .custom-block-caption {
@@ -454,6 +456,7 @@ body {
 
 .custom-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 12px;
 }
@@ -474,17 +477,19 @@ body {
   color: var(--text-primary);
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+  word-break: break-word;
+  line-height: 1.5;
 }
 
 .custom-table tr:last-child td {
   border-bottom: none;
 }
 
-.custom-table .col-owner { white-space: nowrap; }
+.custom-table .col-owner { white-space: normal; }
 .custom-table .col-code { white-space: nowrap; font-weight: 600; }
-.custom-table .col-loc { white-space: nowrap; }
+.custom-table .col-loc { white-space: normal; }
 .custom-table .col-qty { text-align: right; white-space: nowrap; }
-.custom-table .col-content { color: var(--text-secondary); }
+.custom-table .col-content { color: var(--text-primary); }
 
 .custom-footnote {
   margin-top: 12px;
@@ -1228,12 +1233,157 @@ body {
 
 /* Table - 紧凑版 */
 .table-container {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: calc(100vh - 220px);
   background: rgba(31, 41, 55, 0.3);
   backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: var(--shadow-md);
+}
+
+#data-table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* 表头吸顶 */
+#data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  white-space: normal;
+  line-height: 1.25;
+  word-break: break-all;
+}
+
+/* 首列吸左，横向滚动时仍能对位 */
+#data-table th:first-child,
+#data-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+#data-table thead th:first-child {
+  z-index: 4;
+}
+
+#data-table td:first-child,
+#data-table th:first-child {
+  background: var(--bg-secondary);
+}
+
+[data-theme="light"] #data-table td:first-child,
+[data-theme="light"] #data-table th:first-child {
+  background: #ffffff;
+}
+
+/* 宽表紧凑模式：列多时收紧字号与内边距 */
+#data-table.compact {
+  font-size: 11px;
+}
+
+#data-table.compact th {
+  padding: 8px 6px;
+  font-size: 10px;
+}
+
+#data-table.compact td {
+  padding: 7px 6px;
+}
+
+/* 分组表格（影分身）：每组一张表，上下排列 */
+.table-groups {
+  display: block;
+}
+
+.table-group {
+  margin-bottom: 14px;
+  background: rgba(31, 41, 55, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.table-group-caption {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+}
+
+.table-group .table-container {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  max-height: none;
+}
+
+.table-group .table-container + .table-container {
+  border-top: 1px solid var(--border);
+}
+
+[data-theme="light"] .table-group {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* 长文本单元格：限行数 + 省略号，完整内容点开弹层 */
+#data-table td.cell-collapsible {
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.45;
+  padding: 0;
+}
+
+/* 限行必须作用在内层元素上：td 是 table-cell，max-height/overflow 对它无效 */
+#data-table td.cell-collapsible .cell-clip,
+#data-table td.cell-link .cell-clip {
+  max-height: 4.6em;
+  overflow: hidden;
+  padding: 6px 10px;
+  line-height: 1.45;
+}
+
+/* 日期/短文本列不换行，避免行高被拉大 */
+#data-table td.col-date {
+  white-space: nowrap;
+}
+
+/* 分组表格：行高压缩 */
+.table-group table.data-table {
+  font-size: 11px;
+}
+
+.table-group table.data-table th {
+  padding: 7px 8px;
+  font-size: 10px;
+}
+
+.table-group table.data-table td {
+  padding: 6px 8px;
+  line-height: 1.35;
+}
+
+.table-group table.data-table td.cell-collapsible .cell-clip,
+.table-group table.data-table td.cell-link .cell-clip {
+  max-height: 2.8em;
+  line-height: 1.35;
+  padding: 6px 8px;
+}
+
+/* 链接类长文本：只显示首行 + 省略 */
+#data-table td.cell-link {
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.4;
+  padding: 0;
 }
 
 [data-theme="light"] .table-container {
@@ -2152,7 +2302,7 @@ tr:last-child td {
 <script type="application/json" id="bugadi-raw-data">
 {
   "ok": true,
-  "updatedAt": "2026-12-24 19:44:01",
+  "updatedAt": "2026-12-24 22:22:29",
   "spreadsheetToken": "Fg0CsWBmHhFNdutEBCBc7A3qnhh",
   "sheets": [
     {
@@ -2161,6 +2311,7 @@ tr:last-child td {
       "view": "table",
       "viewName": "",
       "filter": null,
+      "groups": null,
       "columns": [
         {
           "field": "owner",
@@ -3315,240 +3466,344 @@ tr:last-child td {
         ],
         "logic": "and"
       },
+      "groups": [
+        {
+          "key": "base",
+          "label": "项目信息",
+          "fields": [
+            "项目编号二级",
+            "优先级",
+            "项目地点",
+            "交付PM",
+            "预算审批流",
+            "发货状态",
+            "项目状态",
+            "项目改造方案"
+          ]
+        },
+        {
+          "key": "monitor",
+          "label": "监控与待补",
+          "fields": [
+            "当前状态",
+            "实绩未到期",
+            "逾期节点",
+            "预期待补内容",
+            "待补标记"
+          ]
+        },
+        {
+          "key": "expect",
+          "label": "预期计划",
+          "fields": [
+            "预期-预审提出日期",
+            "预期-预算提出日期",
+            "预期-进场勘测日期",
+            "预期-方案确定日期",
+            "预期-投料日期",
+            "预期-第一阶段实施日",
+            "预期-数采入场时间",
+            "预期-第二阶段改造实施日",
+            "预期-初验日期",
+            "预期-终验日期",
+            "预期-验收指标"
+          ]
+        },
+        {
+          "key": "actual",
+          "label": "实绩执行",
+          "fields": [
+            "实绩-预审提出日期",
+            "实绩-进场勘测日期",
+            "实绩-预算提起日期",
+            "实绩-方案确定日期",
+            "实绩-投料时间",
+            "实绩-一阶段实施开启时间",
+            "实绩-第一阶段改造完成日期",
+            "实绩-数采入场日期",
+            "实绩-数采离场时间",
+            "实绩-全部改造完成时间（第二阶段完成）",
+            "实绩算法达标日期",
+            "实绩-初验发起日期",
+            "实绩-初验日期",
+            "实绩-终验发起日期",
+            "实绩-终验日期"
+          ]
+        }
+      ],
       "columns": [
         {
           "field": "项目编号二级",
           "label": "项目编号二级",
-          "width": 92,
-          "kind": "link"
+          "width": 96,
+          "kind": "link",
+          "group": "base"
         },
         {
           "field": "优先级",
           "label": "优先级",
-          "width": 74,
-          "kind": "priority"
+          "width": 72,
+          "kind": "priority",
+          "group": "base"
         },
         {
           "field": "项目地点",
           "label": "项目地点",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "base"
         },
         {
           "field": "交付PM",
           "label": "交付PM",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "base"
         },
         {
           "field": "预算审批流",
           "label": "预算审批流",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "base"
         },
         {
           "field": "发货状态",
           "label": "发货状态",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "base"
         },
         {
           "field": "项目状态",
           "label": "项目状态",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "base"
         },
         {
           "field": "项目改造方案",
           "label": "项目改造方案",
-          "width": 140,
-          "kind": "longtext"
+          "width": 240,
+          "kind": "longtext",
+          "group": "base"
         },
         {
           "field": "预期-预审提出日期",
           "label": "预期-预审提出日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-预算提出日期",
           "label": "预期-预算提出日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-进场勘测日期",
           "label": "预期-进场勘测日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-方案确定日期",
           "label": "预期-方案确定日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-投料日期",
           "label": "预期-投料日期",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "expect"
         },
         {
           "field": "预期-第一阶段实施日",
           "label": "预期-第一阶段实施日",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-数采入场时间",
           "label": "预期-数采入场时间",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-第二阶段改造实施日",
           "label": "预期-第二阶段改造实施日",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-初验日期",
           "label": "预期-初验日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "预期-终验日期",
           "label": "预期-终验日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "expect"
         },
         {
           "field": "实绩-预审提出日期",
           "label": "实绩-预审提出日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-进场勘测日期",
           "label": "实绩-进场勘测日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-预算提起日期",
           "label": "实绩-预算提起日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-方案确定日期",
           "label": "实绩-方案确定日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-投料时间",
           "label": "实绩-投料时间",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-一阶段实施开启时间",
           "label": "实绩-一阶段实施开启时间",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-第一阶段改造完成日期",
           "label": "实绩-第一阶段改造完成日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-数采入场日期",
           "label": "实绩-数采入场日期",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "actual"
         },
         {
           "field": "实绩-数采离场时间",
           "label": "实绩-数采离场时间",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-全部改造完成时间（第二阶段完成）",
           "label": "实绩-全部改造完成时间（第二阶段完成）",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩算法达标日期",
           "label": "实绩算法达标日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-初验发起日期",
           "label": "实绩-初验发起日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "当前状态",
           "label": "当前状态",
-          "width": 140,
-          "kind": "longtext"
+          "width": 240,
+          "kind": "longtext",
+          "group": "monitor"
         },
         {
           "field": "实绩-初验日期",
           "label": "实绩-初验日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-终验发起日期",
           "label": "实绩-终验发起日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "实绩-终验日期",
           "label": "实绩-终验日期",
-          "width": 84,
-          "kind": "date"
+          "width": 96,
+          "kind": "date",
+          "group": "actual"
         },
         {
           "field": "预期-验收指标",
           "label": "预期-验收指标",
-          "width": 140,
-          "kind": "longtext"
+          "width": 240,
+          "kind": "longtext",
+          "group": "expect"
         },
         {
           "field": "实绩未到期",
           "label": "实绩未到期",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "monitor"
         },
         {
           "field": "逾期节点",
           "label": "逾期节点",
-          "width": 140,
-          "kind": "longtext"
+          "width": 240,
+          "kind": "longtext",
+          "group": "monitor"
         },
         {
           "field": "预期待补内容",
           "label": "预期待补内容",
-          "width": 140,
-          "kind": "longtext"
+          "width": 240,
+          "kind": "longtext",
+          "group": "monitor"
         },
         {
           "field": "待补标记",
           "label": "待补标记",
-          "width": 90,
-          "kind": "text"
+          "width": 92,
+          "kind": "text",
+          "group": "monitor"
         }
       ],
       "rows": [
@@ -3647,7 +3902,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-03-01",
           "预期-进场勘测日期": "2026-02-01",
           "预期-方案确定日期": "2026-02-01",
-          "预期-投料日期": "2026-12-01T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-01",
           "预期-第一阶段实施日": "2026-03-01",
           "预期-数采入场时间": "2026-03-01",
           "预期-第二阶段改造实施日": "2026-12-31",
@@ -3688,7 +3943,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-03-01",
           "预期-进场勘测日期": "2026-02-01",
           "预期-方案确定日期": "2026-02-01",
-          "预期-投料日期": "2026-03-01T00:00:00.000+08:00",
+          "预期-投料日期": "2026-03-01",
           "预期-第一阶段实施日": "2026-03-01",
           "预期-数采入场时间": "2026-03-01",
           "预期-第二阶段改造实施日": "2026-12-31",
@@ -4016,7 +4271,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-10-15",
           "预期-进场勘测日期": "2026-10-03",
           "预期-方案确定日期": "2026-10-16",
-          "预期-投料日期": "2026-10-24T00:00:00.000+08:00",
+          "预期-投料日期": "2026-10-24",
           "预期-第一阶段实施日": "2026-10-25",
           "预期-数采入场时间": "2026-11-02",
           "预期-第二阶段改造实施日": "2026-10-25",
@@ -4057,7 +4312,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-23",
           "预期-进场勘测日期": "2026-12-25",
           "预期-方案确定日期": "2026-12-25",
-          "预期-投料日期": "2026-12-25T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-25",
           "预期-第一阶段实施日": "2027-01-05",
           "预期-数采入场时间": "2026-11-25",
           "预期-第二阶段改造实施日": "2027-01-30",
@@ -4139,7 +4394,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-05-10",
           "预期-进场勘测日期": "2026-05-12",
           "预期-方案确定日期": "2026-11-19",
-          "预期-投料日期": "2026-06-15T00:00:00.000+08:00",
+          "预期-投料日期": "2026-06-15",
           "预期-第一阶段实施日": "2026-06-16",
           "预期-数采入场时间": "2026-06-30",
           "预期-第二阶段改造实施日": "2027-01-15",
@@ -4221,7 +4476,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-18",
           "预期-进场勘测日期": "2026-12-18",
           "预期-方案确定日期": "2026-12-22",
-          "预期-投料日期": "2026-12-26T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-26",
           "预期-第一阶段实施日": "2027-01-05",
           "预期-数采入场时间": "2027-01-12",
           "预期-第二阶段改造实施日": "2027-01-18",
@@ -4262,7 +4517,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-16",
           "预期-进场勘测日期": "2026-12-07",
           "预期-方案确定日期": "2026-12-10",
-          "预期-投料日期": "2026-12-13T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-13",
           "预期-第一阶段实施日": "2026-12-21",
           "预期-数采入场时间": "2026-12-24",
           "预期-第二阶段改造实施日": "2026-12-30",
@@ -4303,7 +4558,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-24",
           "预期-进场勘测日期": "2026-12-22",
           "预期-方案确定日期": "2026-12-23",
-          "预期-投料日期": "2027-01-17T00:00:00.000+08:00",
+          "预期-投料日期": "2027-01-17",
           "预期-第一阶段实施日": "2027-01-08",
           "预期-数采入场时间": "2027-01-10",
           "预期-第二阶段改造实施日": "2027-01-20",
@@ -4385,7 +4640,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-28",
           "预期-进场勘测日期": "2026-11-28",
           "预期-方案确定日期": "2026-12-03",
-          "预期-投料日期": "2026-12-08T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-08",
           "预期-第一阶段实施日": "2026-12-28",
           "预期-数采入场时间": "2027-01-07",
           "预期-第二阶段改造实施日": "2026-12-28",
@@ -4426,7 +4681,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-17",
           "预期-进场勘测日期": "2026-11-19",
           "预期-方案确定日期": "2026-11-19",
-          "预期-投料日期": "2026-12-21T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-21",
           "预期-第一阶段实施日": "2026-12-29",
           "预期-数采入场时间": "2026-12-29",
           "预期-第二阶段改造实施日": "2027-01-13",
@@ -4467,7 +4722,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-10-15",
           "预期-进场勘测日期": "2026-10-03",
           "预期-方案确定日期": "2026-10-16",
-          "预期-投料日期": "2026-10-24T00:00:00.000+08:00",
+          "预期-投料日期": "2026-10-24",
           "预期-第一阶段实施日": "2026-10-25",
           "预期-数采入场时间": "2026-11-01",
           "预期-第二阶段改造实施日": "2026-10-25",
@@ -4508,7 +4763,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-09",
           "预期-进场勘测日期": "2026-10-28",
           "预期-方案确定日期": "2026-11-03",
-          "预期-投料日期": "2026-11-10T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-10",
           "预期-第一阶段实施日": "2026-11-11",
           "预期-数采入场时间": "2026-11-16",
           "预期-第二阶段改造实施日": "2026-12-24",
@@ -4521,7 +4776,7 @@ tr:last-child td {
           "实绩-投料时间": "2026-11-10",
           "实绩-一阶段实施开启时间": "2026-11-11",
           "实绩-第一阶段改造完成日期": "2026-11-22",
-          "实绩-数采入场日期": "2026-11-16T00:00:00.000+08:00",
+          "实绩-数采入场日期": "2026-11-16",
           "实绩-数采离场时间": "",
           "实绩-全部改造完成时间（第二阶段完成）": "",
           "实绩算法达标日期": "",
@@ -4549,7 +4804,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-10-29",
           "预期-进场勘测日期": "2026-10-26",
           "预期-方案确定日期": "2026-10-29",
-          "预期-投料日期": "2026-11-03T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-03",
           "预期-第一阶段实施日": "2026-11-06",
           "预期-数采入场时间": "2026-11-10",
           "预期-第二阶段改造实施日": "2026-11-21",
@@ -4590,7 +4845,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-19",
           "预期-进场勘测日期": "2026-11-26",
           "预期-方案确定日期": "2026-11-26",
-          "预期-投料日期": "2026-11-26T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-26",
           "预期-第一阶段实施日": "2026-12-10",
           "预期-数采入场时间": "2026-12-12",
           "预期-第二阶段改造实施日": "2026-12-24",
@@ -4631,7 +4886,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-10-30",
           "预期-进场勘测日期": "2026-10-28",
           "预期-方案确定日期": "2026-11-02",
-          "预期-投料日期": "2026-11-04T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-04",
           "预期-第一阶段实施日": "2026-11-06",
           "预期-数采入场时间": "2026-11-10",
           "预期-第二阶段改造实施日": "2026-11-20",
@@ -4672,7 +4927,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-16",
           "预期-进场勘测日期": "2026-11-10",
           "预期-方案确定日期": "2026-11-17",
-          "预期-投料日期": "2026-11-25T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-25",
           "预期-第一阶段实施日": "2026-11-26",
           "预期-数采入场时间": "2026-11-29",
           "预期-第二阶段改造实施日": "2026-12-12",
@@ -4713,7 +4968,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-16",
           "预期-进场勘测日期": "2026-11-10",
           "预期-方案确定日期": "2026-12-09",
-          "预期-投料日期": "2026-12-29T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-29",
           "预期-第一阶段实施日": "2026-12-30",
           "预期-数采入场时间": "2027-01-06",
           "预期-第二阶段改造实施日": "2027-01-11",
@@ -4795,7 +5050,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-17",
           "预期-进场勘测日期": "2026-11-03",
           "预期-方案确定日期": "2026-12-06",
-          "预期-投料日期": "2026-11-17T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-17",
           "预期-第一阶段实施日": "2026-11-18",
           "预期-数采入场时间": "2026-12-04",
           "预期-第二阶段改造实施日": "2026-12-15",
@@ -4836,7 +5091,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-18",
           "预期-进场勘测日期": "2026-11-12",
           "预期-方案确定日期": "2026-11-17",
-          "预期-投料日期": "2026-12-21T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-21",
           "预期-第一阶段实施日": "2026-12-28",
           "预期-数采入场时间": "2026-12-28",
           "预期-第二阶段改造实施日": "2027-03-01",
@@ -4877,7 +5132,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-20",
           "预期-进场勘测日期": "2026-11-03",
           "预期-方案确定日期": "2026-11-05",
-          "预期-投料日期": "2026-11-17T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-17",
           "预期-第一阶段实施日": "2026-11-18",
           "预期-数采入场时间": "2026-12-04",
           "预期-第二阶段改造实施日": "2027-03-01",
@@ -4918,7 +5173,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-19",
           "预期-进场勘测日期": "2026-12-17",
           "预期-方案确定日期": "2026-12-21",
-          "预期-投料日期": "2026-12-25T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-25",
           "预期-第一阶段实施日": "2027-01-03",
           "预期-数采入场时间": "2027-01-05",
           "预期-第二阶段改造实施日": "2027-01-13",
@@ -4959,7 +5214,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-21",
           "预期-进场勘测日期": "2026-12-21",
           "预期-方案确定日期": "2026-12-23",
-          "预期-投料日期": "2026-12-25T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-25",
           "预期-第一阶段实施日": "2027-01-09",
           "预期-数采入场时间": "2027-01-19",
           "预期-第二阶段改造实施日": "2027-01-09",
@@ -5000,7 +5255,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-25",
           "预期-进场勘测日期": "2026-12-20",
           "预期-方案确定日期": "2026-12-22",
-          "预期-投料日期": "2026-12-28T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-28",
           "预期-第一阶段实施日": "2027-01-05",
           "预期-数采入场时间": "2027-01-07",
           "预期-第二阶段改造实施日": "2027-01-15",
@@ -5041,7 +5296,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-15",
           "预期-进场勘测日期": "2026-11-13",
           "预期-方案确定日期": "2026-12-14",
-          "预期-投料日期": "2026-12-23T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-23",
           "预期-第一阶段实施日": "2026-12-24",
           "预期-数采入场时间": "2026-12-27",
           "预期-第二阶段改造实施日": "2027-01-06",
@@ -5082,7 +5337,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-11-26",
           "预期-进场勘测日期": "2026-11-24",
           "预期-方案确定日期": "2026-11-25",
-          "预期-投料日期": "2026-11-26T00:00:00.000+08:00",
+          "预期-投料日期": "2026-11-26",
           "预期-第一阶段实施日": "2026-12-19",
           "预期-数采入场时间": "2026-12-25",
           "预期-第二阶段改造实施日": "2026-12-24",
@@ -5123,7 +5378,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-18",
           "预期-进场勘测日期": "2026-12-22",
           "预期-方案确定日期": "2026-12-22",
-          "预期-投料日期": "2026-12-28T00:00:00.000+08:00",
+          "预期-投料日期": "2026-12-28",
           "预期-第一阶段实施日": "2027-01-04",
           "预期-数采入场时间": "2027-01-17",
           "预期-第二阶段改造实施日": "2027-01-20",
@@ -5164,7 +5419,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-28",
           "预期-进场勘测日期": "2026-12-22",
           "预期-方案确定日期": "2026-12-25",
-          "预期-投料日期": "2027-01-09T00:00:00.000+08:00",
+          "预期-投料日期": "2027-01-09",
           "预期-第一阶段实施日": "2027-01-10",
           "预期-数采入场时间": "2027-01-14",
           "预期-第二阶段改造实施日": "2027-01-20",
@@ -5205,7 +5460,7 @@ tr:last-child td {
           "预期-预算提出日期": "2026-12-30",
           "预期-进场勘测日期": "2026-12-23",
           "预期-方案确定日期": "2026-12-29",
-          "预期-投料日期": "2027-01-12T00:00:00.000+08:00",
+          "预期-投料日期": "2027-01-12",
           "预期-第一阶段实施日": "2027-01-13",
           "预期-数采入场时间": "2027-01-17",
           "预期-第二阶段改造实施日": "2027-01-27",
@@ -5242,6 +5497,7 @@ tr:last-child td {
       "view": "custom",
       "viewName": "",
       "filter": null,
+      "groups": null,
       "columns": [],
       "rows": [],
       "custom": {
@@ -5527,6 +5783,7 @@ tr:last-child td {
   <!-- 自定义版式（仅「待补待填视图」显示） -->
   <div class="custom-view" id="custom-view"></div>
 
+  <div class="table-groups" id="table-groups">
   <div class="table-container" id="table-container">
     <table id="data-table">
       <colgroup id="table-colgroup"></colgroup>
@@ -5536,6 +5793,7 @@ tr:last-child td {
       <tbody id="table-body">
       </tbody>
     </table>
+  </div>
   </div>
 </div>
 
@@ -5769,24 +6027,155 @@ let currentView = 'table';
 // 当前 sheet 的完整定义（含 custom 版式数据）
 let currentSheetData = null;
 
+// 影分身：按 groups 拆成多张表，上下排列
+function renderGroupedTables(sheet) {
+  const wrap = document.getElementById('table-groups');
+  const container = document.getElementById('table-container');
+  if (!wrap || !container) return;
+
+  const groups = sheet.groups || [];
+  if (!groups.length) {
+    wrap.classList.remove('grouped');
+    container.style.display = '';
+    return;
+  }
+
+  wrap.classList.add('grouped');
+
+  // 主表（第一组）沿用现有 table；其余组克隆一张
+  const colsByField = {};
+  (sheet.columns || []).forEach(c => colsByField[c.field] = c);
+
+  // 隐藏原表容器，第一组单独渲染
+  container.style.display = 'none';
+
+  // 清理旧的分组块
+  wrap.querySelectorAll('.table-group').forEach(el => el.remove());
+
+  groups.forEach((g, gi) => {
+    const cols = g.fields.map(f => colsByField[f]).filter(Boolean);
+    if (!cols.length) return;
+
+    const block = document.createElement('div');
+    block.className = 'table-group';
+    block.dataset.groupKey = g.key;
+
+    const caption = document.createElement('div');
+    caption.className = 'table-group-caption';
+    caption.textContent = g.label + '（' + cols.length + ' 列）';
+    block.appendChild(caption);
+
+    const tc = document.createElement('div');
+    tc.className = 'table-container';
+
+    const table = document.createElement('table');
+    table.className = 'data-table';
+    table.id = 'data-table-' + g.key;
+
+    const colgroup = document.createElement('colgroup');
+    const widths = computeWidths(cols);
+    cols.forEach((c, i) => {
+      const col = document.createElement('col');
+      col.style.width = widths[i] + 'px';
+      colgroup.appendChild(col);
+    });
+    table.appendChild(colgroup);
+
+    const thead = document.createElement('thead');
+    const tr = document.createElement('tr');
+    cols.forEach(c => {
+      const th = document.createElement('th');
+      th.className = 'sortable';
+      th.dataset.field = c.field;
+      th.dataset.type = c.kind === 'num' ? 'number' : (c.kind === 'priority' ? 'priority' : 'text');
+      th.title = c.label;
+      th.innerHTML = c.label + ' <span class="sort-indicator"></span>';
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    table.appendChild(tbody);
+
+    tc.appendChild(table);
+    block.appendChild(tc);
+    wrap.appendChild(block);
+  });
+
+  renderGroupBodies(sheet);
+}
+
+// 渲染分组表格的行内容
+function renderGroupBodies(sheet) {
+  const rows = sheet.rows || [];
+  const colsByField = {};
+  (sheet.columns || []).forEach(c => colsByField[c.field] = c);
+
+  (sheet.groups || []).forEach(g => {
+    const tbody = document.querySelector('#data-table-' + g.key + ' tbody');
+    if (!tbody) return;
+    const cols = g.fields.map(f => colsByField[f]).filter(Boolean);
+    tbody.innerHTML = rows.map((row, i) => {
+      const r = Object.assign({ id: i }, row);
+      return '<tr>' + cols.map(col => renderCell(r, col)).join('') + '</tr>';
+    }).join('');
+  });
+}
+
+// 按列定义生成表头，并按列数自适应列宽
+function computeWidths(cols) {
+  // 列多 -> 收紧；列少 -> 给长文本更多空间
+  const n = cols.length;
+  const tight = n > 26 ? 0.72 : (n > 18 ? 0.86 : 1);
+  return cols.map(col => {
+    let w;
+    switch (col.kind) {
+      case 'date':    w = 92; break;
+      case 'num':     w = 66; break;
+      case 'priority':w = 74; break;
+      case 'link':    w = 100; break;
+      case 'longtext':w = n > 18 ? 190 : 240; break;
+      default:        w = 104;
+    }
+    // 表头文字长的列给更多空间（中文按 13px/字估）
+    const labelLen = (col.label || '').length;
+    const labelNeed = Math.min(230, labelLen * 13 + 22);
+    if (col.kind !== 'longtext' && labelNeed > w) w = labelNeed;
+    return Math.max(52, Math.round(w * tight));
+  });
+}
+
 // 按列定义生成表头
 function renderTableHead() {
   const colgroup = document.getElementById('table-colgroup');
   const headRow = document.getElementById('table-head-row');
+  const table = document.getElementById('data-table');
   if (!colgroup || !headRow) return;
   colgroup.innerHTML = '';
   headRow.innerHTML = '';
-  currentColumns.forEach(col => {
+
+  const widths = computeWidths(currentColumns);
+  const total = widths.reduce((a, b) => a + b, 0);
+  currentColumns.forEach((col, i) => {
     const c = document.createElement('col');
-    c.style.width = (col.width || 90) + 'px';
+    c.style.width = widths[i] + 'px';
     colgroup.appendChild(c);
     const th = document.createElement('th');
     th.className = 'sortable';
     th.dataset.field = col.field;
     th.dataset.type = col.kind === 'num' ? 'number' : (col.kind === 'priority' ? 'priority' : 'text');
+    th.title = col.label;
     th.innerHTML = col.label + ' <span class="sort-indicator"></span>';
     headRow.appendChild(th);
   });
+
+  if (table) {
+    // 总宽超容器 -> 横向滚动；否则撑满容器
+    table.style.width = total + 'px';
+    table.style.minWidth = '100%';
+    table.classList.toggle('compact', currentColumns.length > 18);
+  }
 }
 
 // 把行数据灌进表格 + 统计 + 筛选
@@ -5850,10 +6239,23 @@ function applyViewMode() {
   if (stats) stats.style.display = isTable ? '' : 'none';
   if (filters) filters.style.display = isTable ? '' : 'none';
   if (actions) actions.style.display = isSheetFilter ? '' : 'none';
-  if (tableC) tableC.style.display = isCustom ? 'none' : '';
   if (custom) {
     custom.classList.toggle('show', isCustom);
     if (isCustom) custom.innerHTML = renderCustomView(currentSheetData);
+  }
+
+  const groups = document.getElementById('table-groups');
+  const grouped = !!(currentSheetData && (currentSheetData.groups || []).length);
+
+  if (grouped) {
+    // 影分身：分组多表
+    if (groups) groups.style.display = isCustom ? 'none' : '';
+    renderGroupedTables(currentSheetData);
+  } else {
+    if (groups) groups.style.display = isCustom ? 'none' : '';
+    if (tableC) tableC.style.display = isCustom ? 'none' : '';
+    const wrap = document.getElementById('table-groups');
+    if (wrap) wrap.querySelectorAll('.table-group').forEach(el => el.remove());
   }
 }
 
@@ -5864,9 +6266,12 @@ function renderCustomView(sheet) {
     `<div class="custom-stat"><span class="custom-stat-label">${st.label}</span><span class="custom-stat-value">${st.value}</span></div>`
   ).join('');
 
+  // 五列的宽度比例：PM / 编号 / 地点 / 数量 / 内容
+  const COL_RATIO = [0.16, 0.16, 0.18, 0.06, 0.44];
   const blocks = (c.blocks || []).map(b => {
     const captionCls = /实绩待填/.test(b.caption) ? 'red' : (/预期待补/.test(b.caption) ? 'orange' : '');
-    const head = b.headers.map(h => `<th>${h}</th>`).join('');
+    const head = b.headers.map((h, i) =>
+      `<th style="width:${Math.round(COL_RATIO[i] * 100)}%">${h}</th>`).join('');
     const body = b.rows.map(r => `
       <tr>
         <td class="col-owner">${escapeHtml(r.owner)}</td>
@@ -5923,6 +6328,7 @@ function loadData() {
         view: sh.view || 'table',
         viewName: sh.viewName || '',
         filter: sh.filter || null,
+        groups: sh.groups || null,
         columns: sh.columns || [],
         rows: sh.rows || [],
         custom: sh.custom || null
@@ -5947,6 +6353,7 @@ function loadData() {
     }
 
     setupTableSort();
+    setupGroupSort();
   } catch (e) {
     console.error('数据加载失败:', e);
     document.getElementById('table-body').innerHTML =
@@ -5988,6 +6395,31 @@ function sortData(data, field, direction, type) {
     else if (valA > valB) result = 1;
     
     return direction === 'asc' ? result : -result;
+  });
+}
+
+// 分组表格的排序绑定
+function setupGroupSort() {
+  document.querySelectorAll('.table-group table.data-table').forEach(table => {
+    table.querySelectorAll('th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const field = th.dataset.field;
+        const type = th.dataset.type;
+        if (currentSort.field === field) {
+          if (currentSort.direction === 'asc') currentSort.direction = 'desc';
+          else if (currentSort.direction === 'desc') { currentSort.field = null; currentSort.direction = null; }
+          else currentSort.direction = 'asc';
+        } else {
+          currentSort.field = field;
+          currentSort.direction = 'asc';
+        }
+        document.querySelectorAll('.table-group th.sortable').forEach(h => {
+          h.classList.remove('sorted', 'asc', 'desc');
+        });
+        if (currentSort.field) th.classList.add('sorted', currentSort.direction);
+        if (currentSheetData) renderGroupBodies(currentSheetData);
+      });
+    });
   });
 }
 
@@ -6123,9 +6555,15 @@ function renderCell(row, col) {
   }
   if (col.kind === 'link') {
     const link = PLAN_LINKS[row.code];
-    return link
-      ? `<td><a class="code-link" href="${link}" target="_blank" rel="noopener noreferrer" title="查看项目改造方案">${esc}</a></td>`
-      : `<td>${esc}</td>`;
+    if (link) {
+      return `<td><a class="code-link" href="${link}" target="_blank" rel="noopener noreferrer" title="查看项目改造方案">${esc}</a></td>`;
+    }
+    // 字段本身是 markdown 链接串 -> 抽出 URL 渲染成可点链接
+    const m = raw.match(/\[([^\]]*)\]\((https?:\/\/[^)]+)\)/);
+    if (m) {
+      return `<td class="cell-link" title="${esc}"><a class="code-link" href="${m[2]}" target="_blank" rel="noopener noreferrer">${escapeHtml(m[1])}</a></td>`;
+    }
+    return `<td class="cell-link" title="${esc}">${esc}</td>`;
   }
   if (col.kind === 'num') {
     return `<td class="col-num" data-id="${row.id}" data-field="${col.field}" data-raw="${raw}">${formatNumber(raw)}</td>`;
@@ -6134,7 +6572,12 @@ function renderCell(row, col) {
     return `<td class="col-date" data-id="${row.id}" data-field="${col.field}">${esc}</td>`;
   }
   if (col.kind === 'longtext') {
-    return `<td class="cell-collapsible" data-id="${row.id}" data-field="${col.field}">${esc}</td>`;
+    // markdown 链接串 -> 渲染成可点链接，不打印原始语法
+    const md = raw.match(/^\[([^\]]*)\]\((https?:\/\/[^)]+)\)$/);
+    if (md) {
+      return `<td class="cell-link" data-id="${row.id}" data-field="${col.field}" title="${esc}"><div class="cell-clip"><a class="code-link" href="${md[2]}" target="_blank" rel="noopener noreferrer">${escapeHtml(md[1])}</a></div></td>`;
+    }
+    return `<td class="cell-collapsible" data-id="${row.id}" data-field="${col.field}" title="${esc}"><div class="cell-clip">${esc}</div></td>`;
   }
   return `<td data-id="${row.id}" data-field="${col.field}">${esc}</td>`;
 }
@@ -6365,6 +6808,7 @@ document.getElementById('btn-refresh').addEventListener('click', async () => {
           view: sh.view || 'table',
           viewName: sh.viewName || '',
           filter: sh.filter || null,
+          groups: sh.groups || null,
           columns: sh.columns || [],
           rows: sh.rows || [],
           custom: sh.custom || null
